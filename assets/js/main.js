@@ -113,7 +113,8 @@ n:["best","different"]
 }
 };
 
-var ROOT=["sum","skills","teams","best","tools","contact"],started=false;
+
+var ROOT=["problems","approach","tools","different"],started=false;
 var KW={sum:"summary profile about intro overview",skills:"skill strength strongest ux ui",results:"result achievement impact checkout sketchin",teams:"team teams collaborate culture",best:"project projects represent portfolio",tools:"tool tools software figma stack",contact:"contact email reach hire linkedin",h_role:"role homizy",h_flows:"booking flow flows restructure",h_proto:"prototype figma prototyping",h_iter:"iterate iteration interface",others:"other projects lumen antianti perii"};
 var STOP="what are his the how can and for you does did with him who which".split(" ");
 function chips(ids){$('chips').innerHTML=ids.map(function(i){return '<button class="pill" data-q="'+i+'">'+Q[i].q+'</button>'}).join('')}
