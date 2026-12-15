@@ -80,15 +80,6 @@ show();$('chips').innerHTML='';add('mu',v.replace(/&/g,'&amp;').replace(/</g,'&l
 setTimeout(function(){t.innerHTML="<p>I can answer questions about Giacomo's profile, skills, tools and projects. Try one of these:</p>";chips(ROOT)},500)}
 function openChat(){if(!started){show();add('ma',"<p>Hi! I'm Giacomo's AI assistant. Pick a question below, or type your own, for a quick overview of his profile and work.</p>")}else $('ch').hidden=false;$('ci').focus()}
 $('cx').onclick=function(){$('ch').hidden=true};
-function restartChat(){
-  started=false;
-  $('msgs').innerHTML='';
-  $('ci').value='';
-  show();
-  add('ma',"<p>Hi! I'm Giacomo's AI assistant. Pick a question below, or type your own, for a quick overview of his profile and work.</p>");
-  chips(ROOT);
-}
-$('restart').onclick=restartChat;
 $('chips').onclick=function(e){var c=e.target.closest('[data-q]');if(c)ask(c.dataset.q)};
 $('msgs').onclick=function(e){var c=e.target.closest('[data-p]');if(c)openP(c.dataset.p)};
 $('ci').onkeydown=function(e){if(e.key==='Enter')send()};
