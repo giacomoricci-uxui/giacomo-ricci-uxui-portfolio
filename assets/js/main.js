@@ -27,19 +27,92 @@ $('pc').onclick=closeP;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeP();$('ch').hidden=true}});
 $('grid').onclick=function(e){if(e.target.closest('a'))return;var c=e.target.closest('[data-p]');if(c)openP(c.dataset.p)};
 $('grid').onkeydown=function(e){if(e.key==='Enter'&&e.target.dataset.p)openP(e.target.dataset.p)};
+
 var Q={
-sum:{q:"Summarize his profile in 2 lines",a:"Giacomo is a junior UX/UI designer with a Product Design background and a Master in UX/UI and Digital Skills from Talent Garden Milan (2025-2026). He cares about interaction clarity, usability and scalable design systems, and about how small details make interactions smoother.",n:["skills","teams","best","tools"]},
-skills:{q:"What are his strongest UX/UI skills?",a:"User flow mapping, information architecture and prototyping in Figma, backed by usability testing and design-system thinking. He also works on UX writing for AI systems.",n:["results","best","tools"]},
-results:{q:"What results has he delivered?",a:"At Sketchin (2026) he benchmarked competitors, mapped friction in product discovery and checkout, re-architected navigation, and reduced the checkout from 6 steps to 3.",n:["best","teams"]},
-teams:{q:"What kind of teams does he work best with?",a:"His internships were in product-driven settings: checkout and discovery flows at Sketchin, a coliving platform at Homizy, and product and spatial design at Biagetti Design Group. He fits teams that value clarity, user-centered decisions and attention to detail.",n:["best","tools","contact"]},
-best:{q:"Which project best represents him?",a:"Homizy is the best overview: end-to-end flows for booking and shared spaces, plus high-fidelity Figma prototypes focused on clarity and lower cognitive load. Lumen, AntiAnti and PERII add range. Want to dive into Homizy?",b:[{l:"View Homizy",p:"homizy"}],n:["h_role","h_flows","h_proto","others"]},
-h_role:{q:"What was his role on Homizy?",a:"He worked as a UX/UI Designer intern in 2026 on the coliving platform, covering user flows, prototypes and interface iterations.",b:[{l:"View Homizy",p:"homizy"}],n:["h_flows","h_proto","h_iter"]},
-h_flows:{q:"How did he restructure booking on Homizy?",a:"He designed end-to-end user flows for the platform, restructuring how booking and shared-space interactions work.",b:[{l:"View Homizy",p:"homizy"}],n:["h_proto","h_iter","h_role"]},
-h_proto:{q:"What did he prototype in Figma?",a:"High-fidelity prototypes built from the flows, aimed at improving navigation clarity and reducing cognitive load.",b:[{l:"View Homizy",p:"homizy"}],n:["h_flows","h_iter","others"]},
-h_iter:{q:"How did he iterate on the interface?",a:"He refined the interface solutions based on usability reasoning and interaction consistency across multiple touchpoints.",b:[{l:"View Homizy",p:"homizy"}],n:["h_role","h_flows","others"]},
-others:{q:"What other projects are featured?",a:"The portfolio also features Lumen, AntiAnti and PERII, each with a scrollable case study.",b:[{l:"Lumen",p:"lumen"},{l:"AntiAnti",p:"antianti"},{l:"PERII",p:"perii"}],n:["best","tools","contact"]},
-tools:{q:"What tools does he use?",a:"Figma and Miro for design and collaboration, Rhinoceros and Blender for 3D, and the Adobe Suite for visual work.",n:["skills","contact"]},
-contact:{q:"How can I contact him?",a:"The easiest way is email at riccigiacomo300@gmail.com, or LinkedIn.",b:[{l:"Write an email",s:"riccigiacomo300@gmail.com",h:GM},{l:"LinkedIn",s:"Connect on LinkedIn",h:LI}],n:["sum","best"]}};
+problems:{
+q:"What problems can you solve?",
+a:"I help identify friction in digital products and turn it into clearer, more intuitive user experiences. I work on information architecture, navigation, user flows and interaction design, always considering what users need to achieve and where they may struggle.",
+n:["results","approach","best"]
+},
+approach:{
+q:"How do you approach design?",
+a:"I start by understanding the problem and the people behind it. My process combines research, competitor analysis and information architecture with user flows, wireframing and prototyping. I then refine the experience through usability considerations and feedback, keeping every design decision connected to a real user need.",
+n:["validation","best","tools"]
+},
+tools:{
+q:"What tools and methodologies do you use?",
+a:"My toolkit includes Figma for interface design and prototyping, Miro for research and collaboration, Adobe Creative Suite for visual design, and Rhinoceros and Blender for 3D work. My UX methods include user research, interviews, surveys, competitor benchmarking, user flow mapping, information architecture, usability testing and design-system thinking.",
+n:["approach","validation","contact"]
+},
+different:{
+q:"What makes your approach different?",
+a:"I combine a Product Design background with a user-centered approach to digital experiences. I look beyond the interface itself: how a product works, how people interact with it and how the experience could evolve. One of my strengths is anticipating user needs and exploring experiences that could become meaningful in the future.",
+n:["best","automotive","results"]
+},
+results:{
+q:"What results have you delivered?",
+a:"During my 2026 internship at Sketchin, I worked on UX analysis and competitor benchmarking for a B2C fashion subscription service. I helped identify friction in product discovery and checkout, contributed to reorganizing the information architecture and navigation, and the checkout journey was reduced from 6 steps to 3.",
+n:["best","approach","contact"]
+},
+best:{
+q:"Which project best represents your work?",
+a:"Homizy is a strong example of my UX/UI approach. I worked on a coliving platform, exploring user needs and compatibility-driven room matching, then translating those insights into user flows and high-fidelity Figma prototypes. Lumen, AntiAnti and PERII show other sides of my design practice.",
+b:[{l:"View Homizy",p:"homizy"}],
+n:["h_role","h_flows","others"]
+},
+h_role:{
+q:"What was your role on Homizy?",
+a:"I worked as a UX/UI Designer intern on the coliving platform. My contribution included user research, user profiling, room-matching concepts, user flows and high-fidelity interface prototyping.",
+b:[{l:"View Homizy",p:"homizy"}],
+n:["h_flows","h_proto","others"]
+},
+h_flows:{
+q:"How did you approach the user flows on Homizy?",
+a:"I explored the needs and expectations of people looking for shared accommodation, using research and user profiling to inform the experience. I then worked on flows for booking and shared-space interactions, with a focus on making the journey clearer and more relevant to different user needs.",
+b:[{l:"View Homizy",p:"homizy"}],
+n:["h_proto","h_role","validation"]
+},
+h_proto:{
+q:"What did you prototype in Figma?",
+a:"I created high-fidelity prototypes based on the user flows, translating the experience into interface solutions. The focus was on navigation clarity, understandable interactions and reducing unnecessary cognitive effort.",
+b:[{l:"View Homizy",p:"homizy"}],
+n:["h_flows","h_iter","others"]
+},
+h_iter:{
+q:"How did you refine the Homizy interface?",
+a:"I used the user flows and the overall experience as a reference to refine interface decisions, improve interaction consistency and make the main tasks easier to understand.",
+b:[{l:"View Homizy",p:"homizy"}],
+n:["h_role","h_flows","validation"]
+},
+others:{
+q:"What other projects are featured in the portfolio?",
+a:"Alongside Homizy, my portfolio features Lumen, AntiAnti and PERII. Each project explores a different design challenge and gives a broader view of my interests and design approach.",
+b:[{l:"Lumen",p:"lumen"},{l:"AntiAnti",p:"antianti"},{l:"PERII",p:"perii"}],
+n:["best","approach","contact"]
+},
+automotive:{
+q:"What's your approach to automotive UX?",
+a:"I'm particularly interested in how UX can bring the driving experience back to the center of automotive design. I believe in interfaces that are clear, intuitive and respectful of the driver's attention. Information hierarchy, interaction timing and reducing cognitive load are essential when designing for the in-car environment.",
+n:["different","ai","approach"]
+},
+ai:{
+q:"How do you see AI improving UX design?",
+a:"I see AI as an opportunity to make digital experiences more adaptive, helpful and accessible. The challenge is not simply adding AI to an interface, but designing interactions that feel understandable, predictable and useful. I'm particularly interested in UX writing for AI systems and in making AI interactions feel natural without compromising user control.",
+n:["automotive","approach","tools"]
+},
+validation:{
+q:"How do you validate a design decision?",
+a:"I believe design decisions should be connected to evidence rather than personal preference. Depending on the project, I use user research, interviews, surveys, competitor benchmarking, usability testing and feedback to identify friction and refine the experience.",
+n:["approach","results","best"]
+},
+contact:{
+q:"How can I contact Giacomo?",
+a:"You can get in touch with Giacomo by email or connect with him on LinkedIn.",
+b:[{l:"Write an email",s:"riccigiacomo300@gmail.com",h:GM},{l:"LinkedIn",s:"Connect on LinkedIn",h:LI}],
+n:["best","different"]
+}
+};
+
 var ROOT=["sum","skills","teams","best","tools","contact"],started=false;
 var KW={sum:"summary profile about intro overview",skills:"skill strength strongest ux ui",results:"result achievement impact checkout sketchin",teams:"team teams collaborate culture",best:"project projects represent portfolio",tools:"tool tools software figma stack",contact:"contact email reach hire linkedin",h_role:"role homizy",h_flows:"booking flow flows restructure",h_proto:"prototype figma prototyping",h_iter:"iterate iteration interface",others:"other projects lumen antianti perii"};
 var STOP="what are his the how can and for you does did with him who which".split(" ");
