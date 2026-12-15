@@ -48,23 +48,22 @@ contact:{q:"How can I contact him?",a:"The easiest way is email at riccigiacomo3
 
 var ROOT=["sum","skills","teams","best","tools","contact"],started=false;
 
+
 var KW={
-problems:"problem problems solve solving challenge friction pain point user journey navigation",
-approach:"approach process design think thinking research workflow methodology",
-tools:"tool tools software methodologies figma miro adobe rhinoceros blender skills",
-different:"different unique distinction strength strengths stand out hire background product design",
-results:"result results achievement impact outcome sketchin checkout internship",
-best:"project projects portfolio case study work featured",
-h_role:"role homizy internship contribution",
-h_flows:"homizy booking flow flows user journey matching room research",
-h_proto:"prototype prototypes figma prototyping high fidelity",
-h_iter:"iterate iteration interface refine consistency",
-others:"other projects lumen antianti perii",
-automotive:"automotive car cars vehicle driving driver cockpit infotainment",
-ai:"ai artificial intelligence ux writing conversational assistant adaptive",
-validation:"validate validation usability test testing feedback evidence research",
-contact:"contact email reach hire linkedin get touch"
+sum:"summary profile about intro overview",
+skills:"skill strength strongest ux ui",
+results:"result achievement impact checkout sketchin",
+teams:"team teams collaborate culture",
+best:"project projects represent portfolio",
+tools:"tool tools software figma stack",
+contact:"contact email reach hire linkedin",
+h_role:"role homizy",
+h_flows:"booking flow flows restructure",
+h_proto:"prototype figma prototyping",
+h_iter:"iterate iteration interface",
+others:"other projects lumen antianti perii"
 };
+
 
 var STOP="what are his the how can and for you does did with him who which".split(" ");
 function chips(ids){$('chips').innerHTML=ids.map(function(i){return '<button class="pill" data-q="'+i+'">'+Q[i].q+'</button>'}).join('')}
