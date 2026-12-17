@@ -39,6 +39,20 @@
   IT.antianti.sec[0].t  += " Il momento critico è l'istante in cui un capo smette di rientrare nella storia di chi lo indossa.";
   ENO.antianti.sec[0].t += " The critical moment is the instant a piece stops fitting the user's story.";
   
+  
+    // ===== RIMOZIONE PROGETTO LUMEN =====
+  delete P.lumen; delete IT.lumen; delete ENO.lumen; delete IMGS.lumen;
+  delete QNEW.p_lumen; delete QNEW.l_data; delete QNEW.l_solution;
+  QNEW.projects.b = QNEW.projects.b.filter(function (x) { return x.p !== 'lumen'; });
+  QNEW.projects.n = QNEW.projects.n.filter(function (x) { return x !== 'p_lumen'; });
+  QNEW.projects.a = "Three case studies, each solving a real problem: Homizy (co-living compatibility), AntiAnti (a fashion app that turns damage into value) and PERII (a safety ecosystem for Alzheimer's wandering). Which one do you want to explore?";
+  QIT.projects[1] = "Tre case study, ognuno su un problema reale: Homizy (compatibilità nel co-living), AntiAnti (un'app di moda che trasforma il danno in valore) e PERII (un ecosistema di sicurezza per il wandering nell'Alzheimer). Quale vuoi approfondire?";
+  Q.others.b = Q.others.b.filter(function (x) { return x.p !== 'lumen'; });
+  Q.others.a = "The portfolio also features AntiAnti and PERII, each with a scrollable case study.";
+  QIT.others[1] = "Il portfolio include anche AntiAnti e PERII, ognuno con un case study scorrevole.";
+  Q.best.a = "Homizy is the best overview: end-to-end flows for booking and shared spaces, plus high-fidelity Figma prototypes focused on clarity and lower cognitive load. AntiAnti and PERII add range. Want to dive into Homizy?";
+  QIT.best[1] = "Homizy è la panoramica migliore: flussi end-to-end per prenotazione e spazi condivisi, più prototipi Figma ad alta fedeltà focalizzati su chiarezza e minor carico cognitivo. AntiAnti e PERII aggiungono ampiezza. Vuoi approfondire Homizy?";
+  
   // Sunto dei bisogni mostrato nelle card della home
   var NEEDS = {
     homizy: ['Compatibility between people and social needs.', 'Compatibilità tra persone e bisogni sociali.'],
@@ -566,6 +580,7 @@
   };
   var OWN = { homizy: ['p_homizy', 'h_'], lumen: ['p_lumen', 'l_'], antianti: ['p_antianti', 'a_'], perii: ['p_perii', 'pe_'] };
   var ctxProject = null;
+    delete PR.lumen; delete PMAP.lumen; delete OWN.lumen;
 
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%\s'-]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function ownerOf(id) {
