@@ -22,7 +22,7 @@
   var BELOW_SHRINK = 0.04;   // leggerissimo rimpicciolimento dei blocchi in arrivo dal basso (0 = niente)
   var FOCUS        = 0.42;   // altezza della "linea di lettura" (0.3 = alta, 0.6 = bassa)
   var BLUR_PX      = 2.5;    // sfocatura massima mentre svaniscono (0 = niente)
-  var SMOOTH_MS    = 200;    // morbidezza/inerzia: più alto = più lento e fluido (80 = reattivo, 200 = molto morbido)
+  var SMOOTH_MS    = 230;    // morbidezza/inerzia: più alto = più lento e fluido (80 = reattivo, 200 = molto morbido)
   /* =========================================== */
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
