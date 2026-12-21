@@ -22,6 +22,7 @@
   var BELOW_SHRINK = 0.04;   // leggerissimo rimpicciolimento dei blocchi in arrivo dal basso (0 = niente)
   var FOCUS        = 0.42;   // altezza della "linea di lettura" (0.3 = alta, 0.6 = bassa)
   var BLUR_PX      = 2.5;    // sfocatura massima mentre svaniscono (0 = niente)
+  var SMOOTH_MS    = 120;    // morbidezza/inerzia: più alto = più lento e fluido (80 = reattivo, 200 = molto morbido)
   /* =========================================== */
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,17 +71,18 @@
 
   /* ============================================================
    * EFFETTO 3 - DENTRO IL PROGETTO: ruota verticale (rimpicciolisce + dissolvenza)
+   * I valori non scattano a ogni "tacca" della rotellina: ogni blocco insegue il suo valore
+   * con un'inerzia morbida (come i movimenti di Apple), anche quando smetti di scorrere.
    * ============================================================ */
   (function () {
     var pv = $('pv'), ps = $('ps');
     if (!SCROLL_FX_ON || reduce || !pv || !ps) return;
     var head = pv.querySelector('.ovh');
-    var targets = [], raf = 0;
+    var targets = [], raf = 0, last = 0;
 
     // Blocchi coinvolti: titolo, testi, dati, card, immagini, citazioni.
     // Esclusi quelli che hanno già l'effetto "pergamena" (classe .ur: il riassunto finale).
     var SEL = '#pt,#pm,#pd,#pi,#ps .sc>h2,#ps .sc>.d,#ps .sc>blockquote,#ps .sc>figure,#ps .stat,#ps .pt,#ps>figure,#ps>p';
-    var TRANS = 'opacity .18s ease-out,filter .18s ease-out,transform .18s ease-out,box-shadow .25s';
 
     function collect() {
       var list = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(function (el) {
@@ -89,7 +91,7 @@
       targets = list.filter(function (a) {
         return !list.some(function (b) { return b !== a && b.contains(a); });
       });
-      targets.forEach(function (el) { el._k = ''; el.style.transition = TRANS; });
+      targets.forEach(function (el) { el._c = { op: 1, sc: 1, bl: 0 }; el._on = false; });
     }
 
     // Posizione "a riposo" (senza trasformazioni) di un blocco dentro l'area che scorre.
@@ -101,47 +103,68 @@
 
     function ease(t) { return t * t * (3 - 2 * t); }
 
-    function apply(el, op, sc, blur, origin) {
-      var k = op.toFixed(3) + sc.toFixed(3) + blur.toFixed(1) + origin;
-      if (el._k === k) return;
-      el._k = k;
-      if (op >= 0.999 && sc >= 0.999) {
-        el.style.opacity = ''; el.style.filter = ''; el.style.transform = ''; el.style.transformOrigin = '';
+    function paint(el, c) {
+      var rest = c.op >= 0.999 && c.sc >= 0.999 && c.bl < 0.2;
+      if (rest) {
+        if (el._on) {
+          el._on = false;
+          el.style.opacity = ''; el.style.filter = ''; el.style.transform = '';
+          el.style.transformOrigin = ''; el.style.transition = ''; el.style.willChange = '';
+        }
         return;
       }
-      el.style.transformOrigin = origin;
-      el.style.transform = 'scale(' + sc.toFixed(3) + ')';
-      el.style.opacity = op.toFixed(3);
-      el.style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(2) + 'px)' : '';
+      if (!el._on) {
+        el._on = true;
+        el.style.transition = 'none';                 // l'inerzia la gestiamo noi: niente transizioni CSS in mezzo
+        el.style.transformOrigin = '50% 50%';
+        el.style.willChange = 'transform, opacity';
+      }
+      el.style.transform = 'scale(' + c.sc.toFixed(4) + ')';
+      el.style.opacity = c.op.toFixed(4);
+      el.style.filter = c.bl > 0.2 ? 'blur(' + c.bl.toFixed(2) + 'px)' : '';
     }
 
-    function update() {
+    function frame(now) {
       raf = 0;
-      if (pv.hidden) return;
+      if (pv.hidden) { last = 0; return; }
+      var dt = last ? Math.min(64, now - last) : 16;
+      last = now;
+      var a = 1 - Math.exp(-dt / SMOOTH_MS);          // inseguimento indipendente dalla frequenza dello schermo
+
+      // 1) letture del layout (tutte insieme)
       var headH = head ? head.offsetHeight : 0;
       var vis = Math.max(200, pv.clientHeight - headH);
-      var F = headH + FOCUS * vis;                    // linea di lettura
-      var half = vis * 0.5, st0 = pv.scrollTop, i, el, tops = [], hs = [];
-      var engage = Math.min(1, st0 / (vis * 0.35));   // all'apertura (scroll = 0) tutto è nitido; l'effetto entra gradualmente scorrendo
+      var F = headH + FOCUS * vis, half = vis * 0.5, st0 = pv.scrollTop;
+      var engage = Math.min(1, st0 / (vis * 0.35));   // all'apertura (scroll = 0) tutto è nitido; l'effetto entra gradualmente
+      var i, el, tops = [], hs = [], busy = false;
       for (i = 0; i < targets.length; i++) { tops.push(layoutTop(targets[i])); hs.push(targets[i].offsetHeight); }
+
+      // 2) calcolo dei valori obiettivo e avvicinamento morbido
       for (i = 0; i < targets.length; i++) {
         el = targets[i];
-        var h = hs[i], y = tops[i] - st0;             // posizione nella schermata
+        var h = hs[i], y = tops[i] - st0;
         var e = y + h - Math.min(h, 280) / 2;          // blocchi alti: conta il bordo inferiore, così non spariscono mentre sono ancora in vista
         var u = (F - e) / half;                        // > 0: sopra la linea (già letto); < 0: sotto (deve ancora arrivare)
+        var tOp = 1, tSc = 1, tBl = 0;
         if (u > 0) {
-          // zona ampia: la dissolvenza parte presto ma è lenta e graduale
           var t = ease(Math.max(0, Math.min(1, (u - 0.12) / 0.95))) * engage;
-          apply(el, 1 - t, 1 - SHRINK * t, BLUR_PX * t, '50% 100%');
+          tOp = 1 - t; tSc = 1 - SHRINK * t; tBl = BLUR_PX * t;
         } else if (BELOW_SHRINK > 0) {
           var d = ease(Math.max(0, Math.min(1, (-u - 0.45) / 0.55))) * engage;
-          apply(el, 1, 1 - BELOW_SHRINK * d, 0, '50% 0%');
-        } else {
-          apply(el, 1, 1, 0, '');
+          tSc = 1 - BELOW_SHRINK * d;
         }
+        var c = el._c;
+        c.op += (tOp - c.op) * a; c.sc += (tSc - c.sc) * a; c.bl += (tBl - c.bl) * a;
+        if (Math.abs(tOp - c.op) < 0.002 && Math.abs(tSc - c.sc) < 0.0008 && Math.abs(tBl - c.bl) < 0.05) { c.op = tOp; c.sc = tSc; c.bl = tBl; }
+        else busy = true;
       }
+
+      // 3) scrittura degli stili (tutte insieme)
+      for (i = 0; i < targets.length; i++) paint(targets[i], targets[i]._c);
+
+      if (busy) raf = requestAnimationFrame(frame); else last = 0;
     }
-    function schedule() { if (!raf) raf = requestAnimationFrame(update); }
+    function schedule() { if (!raf) raf = requestAnimationFrame(frame); }
 
     pv.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
