@@ -17,12 +17,18 @@
   var LOADER_ON    = true;   // schermata di caricamento con le sfere
   var LOADER_MS    = 1500;   // durata totale della schermata di caricamento
   var DOTS         = 11;     // numero di sfere
+  // Sottotitolo sotto il nome del progetto nel loader: [inglese, italiano]
+  var LOADER_SUB   = {
+    homizy:   ['Coliving Platform User Profiling & Room Matching', 'Coliving Platform User Profiling & Room Matching'],
+    antianti: ['Anti Fashion App e-commerce', 'Anti Fashion App e-commerce'],
+    perii:    ['eHealth App', 'eHealth App']
+  };
   var SCROLL_FX_ON = true;   // effetto dentro il progetto (rimpicciolisce e sfuma i blocchi già letti)
-  var SHRINK       = 0.20;   // di quanto si rimpiccioliscono alla fine (0.16 = -16%; 0 = niente)
+  var SHRINK       = 0.16;   // di quanto si rimpiccioliscono alla fine (0.16 = -16%; 0 = niente)
   var BELOW_SHRINK = 0.04;   // leggerissimo rimpicciolimento dei blocchi in arrivo dal basso (0 = niente)
   var FOCUS        = 0.42;   // altezza della "linea di lettura" (0.3 = alta, 0.6 = bassa)
   var BLUR_PX      = 2.5;    // sfocatura massima mentre svaniscono (0 = niente)
-  var SMOOTH_MS    = 230;    // morbidezza/inerzia: più alto = più lento e fluido (80 = reattivo, 200 = molto morbido)
+  var SMOOTH_MS    = 120;    // morbidezza/inerzia: più alto = più lento e fluido (80 = reattivo, 200 = molto morbido)
   /* =========================================== */
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -241,8 +247,9 @@
       var key = card.getAttribute('data-p');
       var h3 = card.querySelector('h3');
       titleEl.textContent = h3 ? h3.textContent : '';
-      var mm = card.querySelector('.m');
-      subEl.textContent = mm ? mm.textContent : '';
+      var sub = LOADER_SUB[key];
+      if (sub) subEl.textContent = isIt() ? sub[1] : sub[0];
+      else { var mm = card.querySelector('.m'); subEl.textContent = mm ? mm.textContent.split(' \u00b7 ')[0] : ''; }
       overlay.classList.remove('out');
       size();
       cancelAnimationFrame(loopId); loopId = requestAnimationFrame(draw);
