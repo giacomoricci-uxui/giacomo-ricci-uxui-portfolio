@@ -607,20 +607,17 @@
   };
   var OWN = { homizy: ['p_homizy', 'h_'], lumen: ['p_lumen', 'l_'], antianti: ['p_antianti', 'a_'], perii: ['p_perii', 'pe_'] };
   
-    // ===== HOMIZY: sottotitoli ZyMatch / ZyMate + citazione tra le due immagini =====
+      // ===== HOMIZY: ZyMatch / ZyMate in due card + citazione tra le due immagini =====
   (function () {
-    var zs = document.createElement('style');
-    zs.textContent = '.sc h3.zy{font-size:clamp(20px,2.4vw,24px);margin:32px 0 8px}';
-    document.head.appendChild(zs);
     var _secHTML = window.secHTML;
     window.secHTML = function (o) {
       var h = _secHTML(o);
       if (o !== P.homizy) return h;
-      // sottotitoli che introducono i due flussi
-      h = h.replace('<br><br>Il primo è', '</p><h3 class="zy">ZyMatch</h3><p class="d">Il primo è')
-           .replace('<br><br>Il secondo è', '</p><h3 class="zy">ZyMate</h3><p class="d">Il secondo è')
-           .replace('<br><br>The first is', '</p><h3 class="zy">ZyMatch</h3><p class="d">The first is')
-           .replace('<br><br>The second is', '</p><h3 class="zy">ZyMate</h3><p class="d">The second is');
+      // i due flussi diventano due card (ZyMatch e ZyMate)
+      h = h.replace(/(<p class="d">[^<]*?)<br><br>(Il primo è[\s\S]*?)<br><br>(Il secondo è[\s\S]*?)<\/p>/,
+        '$1</p><div class="pts"><div class="pt"><h3>ZyMatch</h3><p>$2</p></div><div class="pt"><h3>ZyMate</h3><p>$3</p></div></div>');
+      h = h.replace(/(<p class="d">[^<]*?)<br><br>(The first is[\s\S]*?)<br><br>(The second is[\s\S]*?)<\/p>/,
+        '$1</p><div class="pts"><div class="pt"><h3>ZyMatch</h3><p>$2</p></div><div class="pt"><h3>ZyMate</h3><p>$3</p></div></div>');
       // la citazione della prima sezione va tra le due immagini
       var end = h.indexOf('<div class="sc" data-i="1"');
       if (end < 0) return h;
@@ -633,7 +630,6 @@
       return seg.slice(0, at) + m[0] + seg.slice(at) + rest;
     };
   })();
-  var ctxProject = null;
     delete PR.lumen; delete PMAP.lumen; delete OWN.lumen;
 
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%\s'-]/g, ' ').replace(/\s+/g, ' ').trim(); }
