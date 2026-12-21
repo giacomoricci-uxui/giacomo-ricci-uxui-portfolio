@@ -600,6 +600,33 @@
     perii: { research: 'pe_research', insight: 'pe_research', data: 'pe_research', solution: 'pe_solution', overview: 'p_perii' }
   };
   var OWN = { homizy: ['p_homizy', 'h_'], lumen: ['p_lumen', 'l_'], antianti: ['p_antianti', 'a_'], perii: ['p_perii', 'pe_'] };
+  
+    // ===== HOMIZY: sottotitoli ZyMatch / ZyMate + citazione tra le due immagini =====
+  (function () {
+    var zs = document.createElement('style');
+    zs.textContent = '.sc h3.zy{font-size:clamp(20px,2.4vw,24px);margin:32px 0 8px}';
+    document.head.appendChild(zs);
+    var _secHTML = window.secHTML;
+    window.secHTML = function (o) {
+      var h = _secHTML(o);
+      if (o !== P.homizy) return h;
+      // sottotitoli che introducono i due flussi
+      h = h.replace('<br><br>Il primo è', '</p><h3 class="zy">ZyMatch</h3><p class="d">Il primo è')
+           .replace('<br><br>Il secondo è', '</p><h3 class="zy">ZyMate</h3><p class="d">Il secondo è')
+           .replace('<br><br>The first is', '</p><h3 class="zy">ZyMatch</h3><p class="d">The first is')
+           .replace('<br><br>The second is', '</p><h3 class="zy">ZyMate</h3><p class="d">The second is');
+      // la citazione della prima sezione va tra le due immagini
+      var end = h.indexOf('<div class="sc" data-i="1"');
+      if (end < 0) return h;
+      var seg = h.slice(0, end), rest = h.slice(end);
+      var m = seg.match(/<blockquote>[\s\S]*?<\/blockquote>/);
+      if (!m) return h;
+      seg = seg.replace(m[0], '');
+      var at = seg.lastIndexOf('<figure');
+      if (at < 0) return h;
+      return seg.slice(0, at) + m[0] + seg.slice(at) + rest;
+    };
+  })();
   var ctxProject = null;
     delete PR.lumen; delete PMAP.lumen; delete OWN.lumen;
 
