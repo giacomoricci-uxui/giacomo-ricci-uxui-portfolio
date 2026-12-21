@@ -18,7 +18,7 @@
   var LOADER_MS    = 1500;   // durata totale della schermata di caricamento
   var DOTS         = 11;     // numero di sfere
   var SCROLL_FX_ON = true;   // effetto dentro il progetto (rimpicciolisce e sfuma i blocchi già letti)
-  var SHRINK       = 0.16;   // di quanto si rimpiccioliscono alla fine (0.16 = -16%; 0 = niente)
+  var SHRINK       = 0.20;   // di quanto si rimpiccioliscono alla fine (0.16 = -16%; 0 = niente)
   var BELOW_SHRINK = 0.04;   // leggerissimo rimpicciolimento dei blocchi in arrivo dal basso (0 = niente)
   var FOCUS        = 0.42;   // altezza della "linea di lettura" (0.3 = alta, 0.6 = bassa)
   var BLUR_PX      = 2.5;    // sfocatura massima mentre svaniscono (0 = niente)
