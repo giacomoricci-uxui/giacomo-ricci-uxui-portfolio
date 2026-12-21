@@ -53,6 +53,21 @@
   Q.best.a = "Homizy is the best overview: end-to-end flows for booking and shared spaces, plus high-fidelity Figma prototypes focused on clarity and lower cognitive load. AntiAnti and PERII add range. Want to dive into Homizy?";
   QIT.best[1] = "Homizy è la panoramica migliore: flussi end-to-end per prenotazione e spazi condivisi, più prototipi Figma ad alta fedeltà focalizzati su chiarezza e minor carico cognitivo. AntiAnti e PERII aggiungono ampiezza. Vuoi approfondire Homizy?";
   
+  
+    // ===== HOMIZY: rifiniture =====
+  // 1) Tolgo i pulsanti-dato (65% / 47% / 43% e 67% / 33%)
+  delete IT.homizy.sec[0].st;   delete ENO.homizy.sec[0].st;
+  delete IT.homizy.sec[1].st;   delete ENO.homizy.sec[1].st;
+  // 2) I due flussi diventano parte del discorso della soluzione (niente più card separate)
+  delete IT.homizy.sec[2].pts;  delete ENO.homizy.sec[2].pts;
+  IT.homizy.sec[2].t += "<br><br>Il primo è il flusso pratico: durante l'onboarding l'utente compila un questionario che profila le sue abitudini e gli permette di definire il tipo di coinquilino che cerca. I criteri di matching sono pesati per importanza (orari e pulizia 25%, lingua 20%, socialità ed età 10%, cultura, hobby e interessi 5%) e il sistema genera tre proposte abitative personalizzate con percentuali di compatibilità complessive e di dettaglio.<br><br>Il secondo è il flusso sociale: quattro archetipi (Metodici, Sognatori, Fidati, Passionali) definiscono identità e appartenenza, trasformando una casa condivisa in un ecosistema sociale. Dopo l'assegnazione l'utente può esplorare subito la propria casata oppure accedervi in un secondo momento dalla sezione del profilo. Nella pagina dedicata scopre le caratteristiche della casata e i relativi eventi personalizzati. Per chi si trasferisce per lavoro: una comunità già pronta, meno isolamento, più networking e una casa che aiuta a staccare.";
+  ENO.homizy.sec[2].t += "<br><br>The first is the practical flow: during onboarding, users complete a questionnaire that profiles their habits and lets them define the type of roommate they are looking for. Matching criteria are weighted by importance (schedules and cleanliness 25%, language 20%, sociality and age 10%, culture, hobbies and interests 5%), and the system generates three personalized housing proposals showing overall and detailed compatibility percentages.<br><br>The second is the social flow: four archetypes (Methodical, Dreamers, Trustworthy, Passionate) define identity and belonging, turning a shared flat into a social ecosystem. After the assignment, users can explore their house right away or come back to it later from their profile. On its dedicated page they discover the house's characteristics and its personalized events. For people who move for work: a ready-made community, less isolation, easier networking and a home that helps them switch off.";
+  // 3) Sottotitolo dentro la pagina del progetto Homizy
+  var _metaLine = metaLine;
+  metaLine = function (o) {
+    if (o === P.homizy) return 'Coliving Platform User Profiling & Room Matching' + (o.y ? ' · ' + o.y : '');
+    return _metaLine(o);
+  };
   // Sunto dei bisogni mostrato nelle card della home
   var NEEDS = {
     homizy: ['Compatibility between people and social needs.', 'Compatibilità tra persone e bisogni sociali.'],
