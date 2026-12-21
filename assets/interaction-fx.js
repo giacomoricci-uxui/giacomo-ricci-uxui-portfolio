@@ -1,11 +1,13 @@
 /*!
  * interaction-fx.js — giacomoricciuxui.com
- * Due effetti di interaction design. Va caricato DOPO project-extras.js.
+ * Tre effetti di interaction design. Va caricato DOPO project-extras.js.
  *
  *  1) HOME: la card sotto il cursore si ingrandisce leggermente (solo dove esiste l'hover).
  *     Non cambia il contenuto delle card, aggiunge solo il movimento.
  *  2) CLICK SU UN PROGETTO: schermata di caricamento con sfere che orbitano su un'ellisse,
  *     con il nome del progetto nella tipografia del sito; poi si entra nel progetto.
+ *  3) DENTRO IL PROGETTO: scorrendo verso il basso i blocchi già letti si rimpiccioliscono
+ *     e svaniscono piano piano, come su una ruota verticale; tornando su sono nitidi.
  */
 (function () {
   'use strict';
@@ -15,6 +17,11 @@
   var LOADER_ON    = true;   // schermata di caricamento con le sfere
   var LOADER_MS    = 1500;   // durata totale della schermata di caricamento
   var DOTS         = 11;     // numero di sfere
+  var SCROLL_FX_ON = true;   // effetto dentro il progetto (rimpicciolisce e sfuma i blocchi già letti)
+  var SHRINK       = 0.16;   // di quanto si rimpiccioliscono alla fine (0.16 = -16%; 0 = niente)
+  var BELOW_SHRINK = 0.04;   // leggerissimo rimpicciolimento dei blocchi in arrivo dal basso (0 = niente)
+  var FOCUS        = 0.42;   // altezza della "linea di lettura" (0.3 = alta, 0.6 = bassa)
+  var BLUR_PX      = 2.5;    // sfocatura massima mentre svaniscono (0 = niente)
   /* =========================================== */
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,7 +69,94 @@
   document.head.appendChild(st);
 
   /* ============================================================
-   * 2) LOADER A SFERE SU ELLISSE
+   * EFFETTO 3 - DENTRO IL PROGETTO: ruota verticale (rimpicciolisce + dissolvenza)
+   * ============================================================ */
+  (function () {
+    var pv = $('pv'), ps = $('ps');
+    if (!SCROLL_FX_ON || reduce || !pv || !ps) return;
+    var head = pv.querySelector('.ovh');
+    var targets = [], raf = 0;
+
+    // Blocchi coinvolti: titolo, testi, dati, card, immagini, citazioni.
+    // Esclusi quelli che hanno già l'effetto "pergamena" (classe .ur: il riassunto finale).
+    var SEL = '#pt,#pm,#pd,#pi,#ps .sc>h2,#ps .sc>.d,#ps .sc>blockquote,#ps .sc>figure,#ps .stat,#ps .pt,#ps>figure,#ps>p';
+    var TRANS = 'opacity .18s ease-out,filter .18s ease-out,transform .18s ease-out,box-shadow .25s';
+
+    function collect() {
+      var list = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(function (el) {
+        return !(el.closest && el.closest('.ur'));
+      });
+      targets = list.filter(function (a) {
+        return !list.some(function (b) { return b !== a && b.contains(a); });
+      });
+      targets.forEach(function (el) { el._k = ''; el.style.transition = TRANS; });
+    }
+
+    // Posizione "a riposo" (senza trasformazioni) di un blocco dentro l'area che scorre.
+    function layoutTop(el) {
+      var y = 0, n = el;
+      while (n && n !== pv) { y += n.offsetTop; n = n.offsetParent; }
+      return y;
+    }
+
+    function ease(t) { return t * t * (3 - 2 * t); }
+
+    function apply(el, op, sc, blur, origin) {
+      var k = op.toFixed(3) + sc.toFixed(3) + blur.toFixed(1) + origin;
+      if (el._k === k) return;
+      el._k = k;
+      if (op >= 0.999 && sc >= 0.999) {
+        el.style.opacity = ''; el.style.filter = ''; el.style.transform = ''; el.style.transformOrigin = '';
+        return;
+      }
+      el.style.transformOrigin = origin;
+      el.style.transform = 'scale(' + sc.toFixed(3) + ')';
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(2) + 'px)' : '';
+    }
+
+    function update() {
+      raf = 0;
+      if (pv.hidden) return;
+      var headH = head ? head.offsetHeight : 0;
+      var vis = Math.max(200, pv.clientHeight - headH);
+      var F = headH + FOCUS * vis;                    // linea di lettura
+      var half = vis * 0.5, st0 = pv.scrollTop, i, el, tops = [], hs = [];
+      var engage = Math.min(1, st0 / (vis * 0.35));   // all'apertura (scroll = 0) tutto è nitido; l'effetto entra gradualmente scorrendo
+      for (i = 0; i < targets.length; i++) { tops.push(layoutTop(targets[i])); hs.push(targets[i].offsetHeight); }
+      for (i = 0; i < targets.length; i++) {
+        el = targets[i];
+        var h = hs[i], y = tops[i] - st0;             // posizione nella schermata
+        var e = y + h - Math.min(h, 280) / 2;          // blocchi alti: conta il bordo inferiore, così non spariscono mentre sono ancora in vista
+        var u = (F - e) / half;                        // > 0: sopra la linea (già letto); < 0: sotto (deve ancora arrivare)
+        if (u > 0) {
+          // zona ampia: la dissolvenza parte presto ma è lenta e graduale
+          var t = ease(Math.max(0, Math.min(1, (u - 0.12) / 0.95))) * engage;
+          apply(el, 1 - t, 1 - SHRINK * t, BLUR_PX * t, '50% 100%');
+        } else if (BELOW_SHRINK > 0) {
+          var d = ease(Math.max(0, Math.min(1, (-u - 0.45) / 0.55))) * engage;
+          apply(el, 1, 1 - BELOW_SHRINK * d, 0, '50% 0%');
+        } else {
+          apply(el, 1, 1, 0, '');
+        }
+      }
+    }
+    function schedule() { if (!raf) raf = requestAnimationFrame(update); }
+
+    pv.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    if ('MutationObserver' in window) {
+      var pending = 0;
+      new MutationObserver(function () {
+        if (pending) return;
+        pending = requestAnimationFrame(function () { pending = 0; collect(); schedule(); });
+      }).observe(ps, { childList: true, subtree: true });
+    }
+    collect();
+  })();
+
+  /* ============================================================
+   * EFFETTO 2 - LOADER A SFERE SU ELLISSE
    * ============================================================ */
   if (LOADER_ON && !reduce) {
     var overlay = null, canvas = null, ctx = null, titleEl = null, subEl = null, W = 260, H = 170, loopId = 0, busy = false;
