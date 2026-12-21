@@ -68,6 +68,12 @@
     if (o === P.homizy) return 'Coliving Platform User Profiling & Room Matching' + (o.y ? ' · ' + o.y : '');
     return _metaLine(o);
   };
+ 
+    // ===== PERII: il dato dei caregiver entra nel discorso =====
+  delete IT.perii.sec[0].st;    delete ENO.perii.sec[0].st;
+  IT.perii.sec[0].t  += " I caregiver di malati di Alzheimer in Italia sono 3 milioni, per lo più familiari del paziente.";
+  ENO.perii.sec[0].t += " Alzheimer's caregivers in Italy number 3 million, most of them related to the patient.";
+  
   // Sunto dei bisogni mostrato nelle card della home
   var NEEDS = {
     homizy: ['Compatibility between people and social needs.', 'Compatibilità tra persone e bisogni sociali.'],
