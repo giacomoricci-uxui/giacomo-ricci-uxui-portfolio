@@ -813,6 +813,10 @@
         var k = c.getAttribute('data-p'), sub = SUB[k], ch = CH[k];
         // via il pulsante Behance
         Array.prototype.forEach.call(c.querySelectorAll('.lk .pill'), function (p) { p.parentNode.removeChild(p); });
+        
+                var im = c.querySelector('img'), cvEn = typeof COVEREN !== 'undefined' ? COVEREN[k] : null;
+        if (im && cvEn && !isIt()) { var im0 = im.getAttribute('src'); im.onerror = function () { im.onerror = null; im.src = im0; }; im.src = 'assets/images/' + encodeURIComponent(cvEn); }
+        
         if (!sub || !ch) return;
         // via la riga vecchia sotto il titolo (sottotitolo o legenda precedente) e metto il nuovo sottotitolo azzurro
         var old = c.querySelector('.lg, .m'), fresh = document.createElement('div');
