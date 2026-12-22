@@ -65,7 +65,8 @@
   // 3) Sottotitolo dentro la pagina del progetto Homizy
   var _metaLine = metaLine;
   metaLine = function (o) {
-    if (o === P.homizy) return 'Coliving Platform User Profiling & Room Matching' + (o.y ? ' · ' + o.y : '');
+       var PM = { homizy: ['Coliving Mobile App · UX/UI Project', 'App mobile per il coliving · Progetto UX/UI'], antianti: ['Anti Fashion Mobile App · UX/UI Project', 'App mobile Anti Fashion · Progetto UX/UI'], perii: ['eHealth Mobile App · UX/UI Project', 'App mobile eHealth · Progetto UX/UI'] };
+    for (var pk in PM) { if (o === P[pk]) return PM[pk][isIt() ? 1 : 0]; }
     return _metaLine(o);
   };
  
