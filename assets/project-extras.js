@@ -91,8 +91,8 @@
   var HL = ['figma', 'rhinoceros', 'blender', 'prototyping', 'prototipazione', 'branding', 'user research', 'adaptability', 'adattabilità', 'ux writing for ai systems', 'ux writing per sistemi ai'];
   // Nuova introduzione della home
   var INTRO = {
-    en: 'I\u2019m a UX/UI & Product Designer with a background in Product Design, combining user research, interaction design and visual storytelling to build meaningful digital products.',
-    it: 'Sono un UX/UI & Product Designer con un background in Product Design: unisco user research, interaction design e visual storytelling per costruire prodotti digitali significativi.',
+        en: 'I\u2019m a UX/UI Designer with a background in Product Design, focused on anticipating evolving user needs and exploring emerging possibilities to shape intuitive, meaningful digital experiences through creative concepts and thoughtful UX Copywriting.',
+    it: 'Sono un UX/UI Designer con un background in Product Design, concentrato nell\u2019anticipare i bisogni in evoluzione degli utenti e nell\u2019esplorare le possibilità emergenti per dare forma a esperienze digitali intuitive e significative, attraverso concept creativi e un UX Copywriting curato.',
     chips: ['UX Research', 'Product Thinking', 'Interaction Design']
   };
   var NOTE = ['Slides are in Italian, the original project language.', 'Le slide sono in italiano, la lingua originale del progetto.'];
