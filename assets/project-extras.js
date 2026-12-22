@@ -631,74 +631,209 @@
     };
   })();
     
-    // ===== CARD HOME: legenda semplice (Business model · Industry · Target · UX focus) + via il pulsante Behance =====
+    // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
-    var LAB = [['Business model', 'Modello di business'], ['Industry', 'Settore'], ['Target', 'Target'], ['UX focus', 'Focus UX']];
-    var LEG = {
+    var SUB = {
+      homizy:   ['Coliving Mobile App UX/UI Project', 'Progetto UX/UI di app mobile per il coliving'],
+      antianti: ['Anti Fashion Mobile App UX/UI Project', 'Progetto UX/UI di app mobile Anti Fashion'],
+      perii:    ['eHealth Mobile App UX/UI Project', 'Progetto UX/UI di app mobile eHealth']
+    };
+    // Una chip per voce, con tutte le informazioni. Ordine del turno: Business model, Industry, Target, UX focus. Ogni voce: [inglese, italiano]
+    var CH = {
       homizy: [
-        ['B2C', 'B2C'],
-        ['Real Estate · Co-living', 'Real Estate · Co-living'],
-        ['Students and young professionals', 'Studenti e giovani professionisti'],
-        ['User research, profiling and room matching', 'User research, profiling e room matching']
+        ['Business model: B2C', 'Modello di business: B2C'],
+        ['Industry: Real Estate Coliving Platform', 'Settore: Real Estate Coliving Platform'],
+        ['Target: Young Professionals, Students', 'Target: Giovani professionisti e studenti'],
+        ['UX focus: User Profiling & Room Matching', 'UX focus: User profiling e room matching']
       ],
       antianti: [
-        ['B2C', 'B2C'],
-        ['Fashion · Circular Economy', 'Moda · Economia circolare'],
-        ['Gen Z interested in sustainable fashion', 'Gen Z attenta alla moda sostenibile'],
-        ['Service design and circular fashion journeys', 'Service design e percorsi di moda circolare']
+        ['Business model: B2C', 'Modello di business: B2C'],
+        ['Industry: Fashion / E-commerce', 'Settore: Moda / E-commerce'],
+        ['Target: Gen Z', 'Target: Gen Z'],
+        ['UX focus: Digital Services, DIY Trend, User Engagement', 'UX focus: Servizi digitali, trend DIY, user engagement']
       ],
       perii: [
-        ['B2C (potentially B2B2C)', 'B2C (potenzialmente B2B2C)'],
-        ['Digital Health · eHealth', 'Digital Health · eHealth'],
-        ["People with Alzheimer's and their caregivers", 'Persone con Alzheimer e i loro caregiver'],
-        ['Accessibility and caregiver support', 'Accessibilità e supporto ai caregiver']
+        ['Business model: B2B', 'Modello di business: B2B'],
+        ['Industry: Digital Health / eHealth', 'Settore: Digital Health / eHealth'],
+        ["Target: People living with Alzheimer's and their Caregivers", 'Target: Persone con Alzheimer e i loro caregiver'],
+        ['UX focus: Patient-centered design, cognitive accessibility, caregiver support', 'UX focus: Design centrato sul paziente, accessibilità cognitiva, supporto ai caregiver']
       ]
     };
 
-    // Dissolvenza lenta: le righe compaiono entrando nello schermo e svaniscono uscendo
-    var FADE_MS = 1100, STAGGER_MS = 140;
+    // ---- Regolazioni (cambia questi numeri per cambiare l'effetto) ----
+    var TURN_MS  = 3800;   // ogni quanto tocca alla chip successiva (più basso = più veloce)
+    var GLOW     = 1.8;    // durata della luce blu in 'turni' (più alto = la luce si sovrappone di più alla chip successiva, più fluido)
+    var ZOOM     = 1;      // quanto si ingrandisce la chip di turno (1 = nessuno zoom, 1.32 = zoom in e zoom out)
+    var APPROACH = 0;      // quanto la chip di turno si avvicina al centro (0 = resta dov'è, 0.55 = si avvicina)
+    var SPEED    = 0.22;   // velocità del movimento: 1 = normale, 0.5 = metà, 0.25 = un quarto, 0.15 = molto lento
+    var PERIOD   = [17000, 30000];   // durata base di un giro del movimento in ms (con SPEED 0.5 diventa il doppio)
+    var STAGE_H  = 250;    // altezza dello spazio in cui vagano le chips (più alto = movimento più ampio)
+    var KICK     = 6;      // quanto forte parte una chip quando il mouse si muove su di lei (più alto = parte più veloce)
+    var MAXV     = 260;    // velocità massima di una chip colpita, in pixel al secondo
+    var FRIC     = 520;    // quanto scivola dopo il colpo, in ms (più alto = scivola più a lungo)
+    var CALM     = 380;    // quanto ci mette a tornare al giro lento quando il mouse esce, in ms (più basso = più veloce)
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     var st = document.createElement('style');
     st.textContent =
-      '.card .lg{margin:12px 0 6px;display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;align-items:center}' +
-      '.card .lg-k{justify-self:start;display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1.4;padding:3px 11px 3px 9px;border:1px solid var(--ln);border-radius:99px;color:var(--mu);white-space:nowrap}' +
-      '.card .lg-k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad);flex:none}' +
-      '.card .lg-v{font-size:14px;line-height:1.4;color:var(--tx)}' +
-      '.card .lg-k,.card .lg-v{opacity:0;transform:translateY(6px);transition:opacity ' + FADE_MS + 'ms cubic-bezier(.22,1,.36,1),transform ' + FADE_MS + 'ms cubic-bezier(.22,1,.36,1)}' +
-      '.card.lg-in .lg-k,.card.lg-in .lg-v{opacity:1;transform:none;transition-delay:calc(var(--n) * ' + STAGGER_MS + 'ms)}' +
-      '@media(max-width:380px){.card .lg{grid-template-columns:1fr;gap:4px}.card .lg-v{margin-bottom:8px}}' +
-      '@media(prefers-reduced-motion:reduce){.card .lg-k,.card .lg-v{opacity:1;transform:none;transition:none}}';
+      '.card .fl-sub{font-size:15px;font-weight:400;line-height:1.4;color:var(--bl);margin:6px 0 0}' +
+      '.card .fl{position:relative;height:' + STAGE_H + 'px;margin:10px 0 4px;overflow:hidden;pointer-events:none}' +
+      // stesso aspetto dei tag delle card; il testo va a capo dentro la chip e non esce mai
+      '.card .fl span{position:absolute;left:0;top:0;display:block;box-sizing:border-box;width:max-content;max-width:58%;white-space:normal;overflow-wrap:anywhere;word-break:normal;' +
+        'font-size:12px;padding:3px 10px;border:1px solid var(--ln);border-radius:99px;color:var(--mu);' +
+        'background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);' +
+        'opacity:0;will-change:transform,opacity;--fx:0;color:color-mix(in srgb,#2a85ec calc(var(--fx) * 100%),var(--mu))}' +
+      '.card .fl span::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid color-mix(in srgb,#2a85ec 45%,transparent);box-shadow:0 0 18px rgba(42,133,236,.12);opacity:var(--fx);pointer-events:none}' +
+      '.card .fl.fl-static{height:auto;display:flex;flex-wrap:wrap;gap:6px;overflow:visible}' +
+      '.card .fl.fl-static span{position:static;opacity:1;max-width:100%;width:auto}';
     document.head.appendChild(st);
 
-    var io = null;
-    function watch(cards) {
-      if (io) io.disconnect();
-      if (!('IntersectionObserver' in window)) { cards.forEach(function (c) { c.classList.add('lg-in'); }); return; }
-      io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { e.target.classList.toggle('lg-in', e.isIntersecting); });
-      }, { threshold: 0.3 });
-      cards.forEach(function (c) { io.observe(c); });
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    // zoom-in, pausa breve, zoom-out
+    function bump(p) { return p < 0.36 ? ease(p / 0.36) : p < 0.62 ? 1 : ease(1 - (p - 0.62) / 0.38); }
+
+    var stages = [], raf = 0, last = 0, io = null;
+
+    function make(card, stage, texts) {
+      var chips = texts.map(function (t) {
+        var e = document.createElement('span'); e.textContent = t; stage.appendChild(e);
+        var w = function () { return 2 * Math.PI / rnd(PERIOD[0], PERIOD[1]); };
+        return { el: e, vis: 0, w: 0, h: 0, ox: 0, oy: 0, vx: 0, vy: 0, cx: 0, cy: 0,
+          // orbita ellittica inclinata, con raggio che respira e un piccolo scarto: circolare ma sempre diverso
+          th: rnd(0, 6.28), om: w() * (Math.random() < 0.5 ? -1 : 1), rA: rnd(0.46, 0.60), rB: rnd(0.46, 0.60), tilt: rnd(0, 3.14),
+          m1: [rnd(0, 6.28), w() * 1.2, rnd(0, 6.28), w() * 1.0], d1: [rnd(0, 6.28), w() * 1.3, rnd(0, 6.28), w() * 1.1] };
+      });
+      var S = { card: card, stage: stage, chips: chips, on: false, W: 0, H: 0, turn: -1, since: 0, hov: false, b: 0 };
+      function measure() {
+        S.W = stage.clientWidth || 320; S.H = stage.clientHeight || STAGE_H;
+        chips.forEach(function (c) {
+          c.w = c.el.offsetWidth; c.h = c.el.offsetHeight;
+          if (!c.w) { var L = c.el.textContent.length * 6.3 + 22; c.w = Math.min(L, S.W * 0.58); c.h = Math.ceil(L / c.w) * 17 + 8; }
+          // una riga = pillola come i tag; su più righe gli angoli si arrotondano meno così il testo non tocca i bordi
+          c.el.style.borderRadius = c.h > 30 ? '12px' : '99px';
+        });
+      }
+      S.measure = measure;
+      // Cursore: una chip riceve una spinta SOLO se il mouse si muove sopra di lei, nella direzione opposta al punto toccato; poi scivola e rimbalza sulle pareti.
+      // Mouse fermo = nessuna nuova spinta. Appena il mouse esce dallo spazio delle chips, si fermano subito e tornano al giro lento (solo dove c'è un mouse).
+      if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+        var lx = null, ly = null;
+        card.addEventListener('mousemove', function (e) {
+          var r = stage.getBoundingClientRect(), sc = r.width / (stage.clientWidth || r.width) || 1,
+              px = (e.clientX - r.left) / sc, py = (e.clientY - r.top) / sc;
+          if (px < 0 || py < 0 || px > S.W || py > S.H) { S.calm = true; lx = null; return; }
+          S.calm = false;
+          var mx = lx == null ? 0 : px - lx, my = lx == null ? 0 : py - ly, md = Math.sqrt(mx * mx + my * my);
+          lx = px; ly = py;
+          if (md < 0.5) return;
+          var q = Math.min(md, 50) * KICK, mux = mx / md, muy = my / md;
+          S.chips.forEach(function (c) {
+            if (c.vis < 0.3 || Math.abs(px - c.cx) > c.w / 2 + 8 || Math.abs(py - c.cy) > c.h / 2 + 8) return;
+            var ax = c.cx - px, ay = c.cy - py, ad = Math.sqrt(ax * ax + ay * ay) || 1,
+                dx = ax / ad * 0.6 + mux * 0.4, dy = ay / ad * 0.6 + muy * 0.4, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+            c.vx += dx / dl * q; c.vy += dy / dl * q;
+            var sp = Math.sqrt(c.vx * c.vx + c.vy * c.vy); if (sp > MAXV) { c.vx *= MAXV / sp; c.vy *= MAXV / sp; }
+          });
+          kick();
+        });
+        card.addEventListener('mouseleave', function () { S.calm = true; lx = null; kick(); });
+      }
+      card._flSet = function (v) { S.on = v; if (v) { measure(); S.t0 = 0; } kick(); };
+      stages.push(S);
+      return S;
     }
 
-    var _renderGrid = renderGrid;
-    renderGrid = function () {
-      _renderGrid();
-      var i = isIt() ? 1 : 0, done = [];
-      Array.prototype.forEach.call(document.querySelectorAll('#grid .card[data-p]'), function (c) {
-        // niente pulsante Behance nelle card
-        Array.prototype.forEach.call(c.querySelectorAll('.lk .pill'), function (p) { p.parentNode.removeChild(p); });
-        var d = LEG[c.getAttribute('data-p')], m = c.querySelector('.m');
-        if (!d || !m) return;
-        var box = document.createElement('div');
-        box.className = 'lg';
-        box.innerHTML = d.map(function (v, n) {
-          return '<span class="lg-k" style="--n:' + n + '">' + LAB[n][i] + '</span><span class="lg-v" style="--n:' + n + '">' + v[i] + '</span>';
-        }).join('');
-        m.parentNode.replaceChild(box, m);
-        done.push(c);
+    function frame(now) {
+      raf = 0;
+      var dt = Math.min(64, now - (last || now)); last = now;
+      var any = false;
+      stages.forEach(function (S) {
+        var active = S.on && !document.hidden, k = S.chips.length;
+        if (!active && S.chips.every(function (c) { return c.vis <= 0.001; })) return;
+        any = true;
+        if (!S.t0) S.t0 = now;
+        var tau = (now - S.t0) / TURN_MS, step = Math.floor(tau);
+        if (step !== S.turn) { S.turn = step; S.measure(); }
+        // luce blu morbida, in ordine: ogni chip si accende e si spegne con una curva dolce; la successiva parte mentre la precedente sta finendo
+        var fxs = S.chips.map(function (c, i) {
+          var d = ((tau - i) % k + k) % k;
+          return active && d < GLOW ? Math.pow(Math.sin(Math.PI * d / GLOW), 2) : 0;
+        });
+        var top = Math.max.apply(null, fxs);
+        S.chips.forEach(function (c, i) {
+          // comparsa / scomparsa morbida
+          c.vis += ((active ? 1 : 0) - c.vis) * Math.min(1, dt / 420);
+          if (c.vis < 0.001) c.vis = 0;
+          // percorso circolare: ellisse inclinata che respira, con un piccolo scarto
+          var T = now * SPEED, a = c.th + c.om * T,
+              X = c.rA * Math.cos(a) * (1 + 0.12 * Math.sin(c.m1[0] + c.m1[1] * T)),
+              Y = c.rB * Math.sin(a) * (1 + 0.12 * Math.sin(c.m1[2] + c.m1[3] * T)),
+              u = 0.5 + X * Math.cos(c.tilt) - Y * Math.sin(c.tilt) + 0.07 * Math.sin(c.d1[0] + c.d1[1] * T),
+              v = 0.5 + X * Math.sin(c.tilt) + Y * Math.cos(c.tilt) + 0.07 * Math.sin(c.d1[2] + c.d1[3] * T);
+          u = 0.5 + 0.5 * Math.tanh(2.2 * (u - 0.5) * 2) / Math.tanh(2.2); v = 0.5 + 0.5 * Math.tanh(2.2 * (v - 0.5) * 2) / Math.tanh(2.2);
+          u = Math.max(0, Math.min(1, u)); v = Math.max(0, Math.min(1, v));
+          var hw = c.w * ZOOM / 2 + 2, hh = c.h * ZOOM / 2 + 2,
+              x0 = Math.min(hw, S.W / 2), x1 = Math.max(S.W - hw, S.W / 2), y0 = Math.min(hh, S.H / 2), y1 = Math.max(S.H - hh, S.H / 2),
+              cx = x0 + (x1 - x0) * u, cy = y0 + (y1 - y0) * v;
+          // urto del cursore: sposta la chip dal suo giro, la fa scivolare e rimbalzare sulle pareti; a mouse uscito si ferma e rientra piano nel giro
+          if (c.ox || c.oy || c.vx || c.vy) {
+            if (S.calm) { c.vx = 0; c.vy = 0; var kk = Math.exp(-dt / CALM); c.ox *= kk; c.oy *= kk; if (Math.abs(c.ox) + Math.abs(c.oy) < 0.3) { c.ox = 0; c.oy = 0; } }
+            else { var fr = Math.exp(-dt / FRIC); c.vx *= fr; c.vy *= fr; if (Math.abs(c.vx) + Math.abs(c.vy) < 4) { c.vx = 0; c.vy = 0; } c.ox += c.vx * dt / 1000; c.oy += c.vy * dt / 1000; }
+            cx += c.ox; cy += c.oy;
+            if (cx < x0) { c.ox += x0 - cx; cx = x0; c.vx = Math.abs(c.vx) * 0.92; } else if (cx > x1) { c.ox += x1 - cx; cx = x1; c.vx = -Math.abs(c.vx) * 0.92; }
+            if (cy < y0) { c.oy += y0 - cy; cy = y0; c.vy = Math.abs(c.vy) * 0.92; } else if (cy > y1) { c.oy += y1 - cy; cy = y1; c.vy = -Math.abs(c.vy) * 0.92; }
+          }
+          c.cx = cx; c.cy = cy;
+          var fi = fxs[i], sc = 1 + (ZOOM - 1) * fi;
+          cx += (S.W / 2 - cx) * APPROACH * fi; cy += (S.H / 2 - cy) * APPROACH * fi;
+          c.el.style.transform = 'translate3d(' + (cx - c.w / 2).toFixed(1) + 'px,' + (cy - c.h / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
+          c.el.style.opacity = (c.vis * (1 - 0.12 * top * (1 - fi))).toFixed(3);
+          c.el.style.zIndex = fi > 0.5 ? '3' : '1';
+          c.el.style.setProperty('--fx', fi.toFixed(3));
+        });
       });
-      watch(done);
-    };
+      if (any) raf = requestAnimationFrame(frame); else last = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    function boot() {
+      stages.length = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; } last = 0;
+      if (io) { io.disconnect(); io = null; }
+      var i = isIt() ? 1 : 0, cards = [];
+      Array.prototype.forEach.call(document.querySelectorAll('#grid .card[data-p]'), function (c) {
+        var k = c.getAttribute('data-p'), sub = SUB[k], ch = CH[k];
+        // via il pulsante Behance
+        Array.prototype.forEach.call(c.querySelectorAll('.lk .pill'), function (p) { p.parentNode.removeChild(p); });
+        if (!sub || !ch) return;
+        // via la riga vecchia sotto il titolo (sottotitolo o legenda precedente) e metto il nuovo sottotitolo azzurro
+        var old = c.querySelector('.lg, .m'), fresh = document.createElement('div');
+        fresh.className = 'fl-sub'; fresh.textContent = sub[i];
+        if (old) old.parentNode.replaceChild(fresh, old); else { var row = c.querySelector('.row'); if (row) row.parentNode.insertBefore(fresh, row.nextSibling); else return; }
+        // spazio per le chips, subito prima della riga del tag
+        var stage = document.createElement('div'); stage.className = 'fl'; stage.setAttribute('aria-hidden', 'true');
+        var lk = c.querySelector('.lk'); lk ? lk.parentNode.insertBefore(stage, lk) : c.querySelector('.t').appendChild(stage);
+        var texts = ch.map(function (x) { return x[i]; });
+        if (reduce || !('IntersectionObserver' in window) || !window.requestAnimationFrame) {
+          stage.className = 'fl fl-static';
+          texts.forEach(function (t) { var e = document.createElement('span'); e.textContent = t; stage.appendChild(e); });
+          return;
+        }
+        make(c, stage, texts); cards.push(c);
+      });
+      if (cards.length) {
+        io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target._flSet) e.target._flSet(e.isIntersecting); }); }, { threshold: 0.35 });
+        cards.forEach(function (c) { io.observe(c); });
+      }
+    }
+    window.addEventListener('resize', function () { stages.forEach(function (S) { if (S.measure) S.measure(); }); });
+    document.addEventListener('visibilitychange', kick);
+
+    var _renderGrid = renderGrid;
+    renderGrid = function () { _renderGrid(); boot(); };
   })();
+
+  var ctxProject; // assicura che la variabile esista
 
   var ctxProject = null;
   delete PR.lumen; delete PMAP.lumen; delete OWN.lumen;
