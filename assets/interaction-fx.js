@@ -19,9 +19,9 @@
   var DOTS         = 11;     // numero di sfere
   // Sottotitolo sotto il nome del progetto nel loader: [inglese, italiano]
   var LOADER_SUB   = {
-    homizy:   ['Coliving Platform User Profiling & Room Matching', 'Coliving Platform User Profiling & Room Matching'],
-    antianti: ['Anti Fashion App e-commerce', 'Anti Fashion App e-commerce'],
-    perii:    ['eHealth App', 'eHealth App']
+        homizy:   ['Coliving Mobile App · UX/UI Project', 'App mobile per il coliving · Progetto UX/UI'],
+    antianti: ['Anti Fashion Mobile App · UX/UI Project', 'App mobile Anti Fashion · Progetto UX/UI'],
+    perii:    ['eHealth Mobile App · UX/UI Project', 'App mobile eHealth · Progetto UX/UI']
   };
   var SCROLL_FX_ON = true;   // effetto dentro il progetto (rimpicciolisce e sfuma i blocchi già letti)
   var SHRINK       = 0.16;   // di quanto si rimpiccioliscono alla fine (0.16 = -16%; 0 = niente)
