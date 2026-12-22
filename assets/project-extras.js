@@ -630,7 +630,78 @@
       return seg.slice(0, at) + m[0] + seg.slice(at) + rest;
     };
   })();
-    delete PR.lumen; delete PMAP.lumen; delete OWN.lumen;
+    
+    // ===== CARD HOME: legenda semplice (Business model · Industry · Target · UX focus) + via il pulsante Behance =====
+  (function () {
+    var LAB = [['Business model', 'Modello di business'], ['Industry', 'Settore'], ['Target', 'Target'], ['UX focus', 'Focus UX']];
+    var LEG = {
+      homizy: [
+        ['B2C', 'B2C'],
+        ['Real Estate · Co-living', 'Real Estate · Co-living'],
+        ['Students and young professionals', 'Studenti e giovani professionisti'],
+        ['User research, profiling and room matching', 'User research, profiling e room matching']
+      ],
+      antianti: [
+        ['B2C', 'B2C'],
+        ['Fashion · Circular Economy', 'Moda · Economia circolare'],
+        ['Gen Z interested in sustainable fashion', 'Gen Z attenta alla moda sostenibile'],
+        ['Service design and circular fashion journeys', 'Service design e percorsi di moda circolare']
+      ],
+      perii: [
+        ['B2C (potentially B2B2C)', 'B2C (potenzialmente B2B2C)'],
+        ['Digital Health · eHealth', 'Digital Health · eHealth'],
+        ["People with Alzheimer's and their caregivers", 'Persone con Alzheimer e i loro caregiver'],
+        ['Accessibility and caregiver support', 'Accessibilità e supporto ai caregiver']
+      ]
+    };
+
+    // Dissolvenza lenta: le righe compaiono entrando nello schermo e svaniscono uscendo
+    var FADE_MS = 1100, STAGGER_MS = 140;
+    var st = document.createElement('style');
+    st.textContent =
+      '.card .lg{margin:12px 0 6px;display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;align-items:center}' +
+      '.card .lg-k{justify-self:start;display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1.4;padding:3px 11px 3px 9px;border:1px solid var(--ln);border-radius:99px;color:var(--mu);white-space:nowrap}' +
+      '.card .lg-k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad);flex:none}' +
+      '.card .lg-v{font-size:14px;line-height:1.4;color:var(--tx)}' +
+      '.card .lg-k,.card .lg-v{opacity:0;transform:translateY(6px);transition:opacity ' + FADE_MS + 'ms cubic-bezier(.22,1,.36,1),transform ' + FADE_MS + 'ms cubic-bezier(.22,1,.36,1)}' +
+      '.card.lg-in .lg-k,.card.lg-in .lg-v{opacity:1;transform:none;transition-delay:calc(var(--n) * ' + STAGGER_MS + 'ms)}' +
+      '@media(max-width:380px){.card .lg{grid-template-columns:1fr;gap:4px}.card .lg-v{margin-bottom:8px}}' +
+      '@media(prefers-reduced-motion:reduce){.card .lg-k,.card .lg-v{opacity:1;transform:none;transition:none}}';
+    document.head.appendChild(st);
+
+    var io = null;
+    function watch(cards) {
+      if (io) io.disconnect();
+      if (!('IntersectionObserver' in window)) { cards.forEach(function (c) { c.classList.add('lg-in'); }); return; }
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle('lg-in', e.isIntersecting); });
+      }, { threshold: 0.3 });
+      cards.forEach(function (c) { io.observe(c); });
+    }
+
+    var _renderGrid = renderGrid;
+    renderGrid = function () {
+      _renderGrid();
+      var i = isIt() ? 1 : 0, done = [];
+      Array.prototype.forEach.call(document.querySelectorAll('#grid .card[data-p]'), function (c) {
+        // niente pulsante Behance nelle card
+        Array.prototype.forEach.call(c.querySelectorAll('.lk .pill'), function (p) { p.parentNode.removeChild(p); });
+        var d = LEG[c.getAttribute('data-p')], m = c.querySelector('.m');
+        if (!d || !m) return;
+        var box = document.createElement('div');
+        box.className = 'lg';
+        box.innerHTML = d.map(function (v, n) {
+          return '<span class="lg-k" style="--n:' + n + '">' + LAB[n][i] + '</span><span class="lg-v" style="--n:' + n + '">' + v[i] + '</span>';
+        }).join('');
+        m.parentNode.replaceChild(box, m);
+        done.push(c);
+      });
+      watch(done);
+    };
+  })();
+
+  var ctxProject = null;
+  delete PR.lumen; delete PMAP.lumen; delete OWN.lumen;
 
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%\s'-]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function ownerOf(id) {
