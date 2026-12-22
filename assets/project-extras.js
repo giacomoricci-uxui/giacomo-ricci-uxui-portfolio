@@ -630,8 +630,14 @@
       return seg.slice(0, at) + m[0] + seg.slice(at) + rest;
     };
   })();
- // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
+// ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
+    // descrizione grigia sotto il sottotitolo: [inglese, italiano]
+    var DESC = {
+      homizy:   ['Rethinking co-living through people, habits and everyday connections.', 'Ripensare il co-living partendo dalle persone, dalle abitudini e dalle connessioni quotidiane.'],
+      antianti: ['Giving damaged clothes a second life through a new digital experience.', 'Dare una seconda vita ai vestiti danneggiati con una nuova esperienza digitale.'],
+      perii:    ['Designing a more supportive digital experience for patients and caregivers.', 'Progettare un\u2019esperienza digitale più di supporto per pazienti e caregiver.']
+    };
     var SUB = {
       homizy:   ['Coliving Mobile App · UX/UI Project', 'App mobile per il coliving · Progetto UX/UI'],
       antianti: ['Anti Fashion Mobile App · UX/UI Project', 'App mobile Anti Fashion · Progetto UX/UI'],
@@ -811,6 +817,12 @@
         var old = c.querySelector('.lg, .m'), fresh = document.createElement('div');
         fresh.className = 'fl-sub'; fresh.textContent = sub[i];
         if (old) old.parentNode.replaceChild(fresh, old); else { var row = c.querySelector('.row'); if (row) row.parentNode.insertBefore(fresh, row.nextSibling); else return; }
+        // nuova descrizione grigia (stessa classe .need, quindi stesso grigio di prima)
+        var need = c.querySelector('.need'), dsc = DESC[k];
+        if (need && dsc) need.textContent = dsc[i];
+        // via la chip piccola in basso: la data (2026) prende il suo posto in basso a destra
+        var lk0 = c.querySelector('.lk'), yr = c.querySelector('.row .y');
+        if (lk0) { Array.prototype.forEach.call(lk0.querySelectorAll('.tag'), function (t) { t.parentNode.removeChild(t); }); if (yr) lk0.appendChild(yr); }
         // spazio per le chips, subito prima della riga del tag
         var stage = document.createElement('div'); stage.className = 'fl'; stage.setAttribute('aria-hidden', 'true');
         var lk = c.querySelector('.lk'); lk ? lk.parentNode.insertBefore(stage, lk) : c.querySelector('.t').appendChild(stage);
@@ -833,6 +845,8 @@
     var _renderGrid = renderGrid;
     renderGrid = function () { _renderGrid(); boot(); };
   })();
+
+  var ctxProject; // assicura che la variabile esista
 
   var ctxProject; // assicura che la variabile esista
   var ctxProject; // assicura che la variabile esista
