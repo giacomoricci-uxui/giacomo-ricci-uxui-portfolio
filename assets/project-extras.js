@@ -630,13 +630,12 @@
       return seg.slice(0, at) + m[0] + seg.slice(at) + rest;
     };
   })();
-    
-    // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
+ // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     var SUB = {
-      homizy:   ['Coliving Mobile App UX/UI Project', 'Progetto UX/UI di app mobile per il coliving'],
-      antianti: ['Anti Fashion Mobile App UX/UI Project', 'Progetto UX/UI di app mobile Anti Fashion'],
-      perii:    ['eHealth Mobile App UX/UI Project', 'Progetto UX/UI di app mobile eHealth']
+      homizy:   ['Coliving Mobile App · UX/UI Project', 'App mobile per il coliving · Progetto UX/UI'],
+      antianti: ['Anti Fashion Mobile App · UX/UI Project', 'App mobile Anti Fashion · Progetto UX/UI'],
+      perii:    ['eHealth Mobile App · UX/UI Project', 'App mobile eHealth · Progetto UX/UI']
     };
     // Una chip per voce, con tutte le informazioni. Ordine del turno: Business model, Industry, Target, UX focus. Ogni voce: [inglese, italiano]
     var CH = {
@@ -684,6 +683,8 @@
         'background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);' +
         'opacity:0;will-change:transform,opacity;--fx:0;color:color-mix(in srgb,#2a85ec calc(var(--fx) * 100%),var(--mu))}' +
       '.card .fl span::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid color-mix(in srgb,#2a85ec 45%,transparent);box-shadow:0 0 18px rgba(42,133,236,.12);opacity:var(--fx);pointer-events:none}' +
+      // il tag in basso (coliving, app fashion, health) va a destra, sullo stesso asse verticale dell'anno 2026
+      '.card .lk{justify-content:flex-end}' +
       '.card .fl.fl-static{height:auto;display:flex;flex-wrap:wrap;gap:6px;overflow:visible}' +
       '.card .fl.fl-static span{position:static;opacity:1;max-width:100%;width:auto}';
     document.head.appendChild(st);
@@ -833,6 +834,7 @@
     renderGrid = function () { _renderGrid(); boot(); };
   })();
 
+  var ctxProject; // assicura che la variabile esista
   var ctxProject; // assicura che la variabile esista
 
   var ctxProject = null;
