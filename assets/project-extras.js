@@ -64,7 +64,8 @@
   ENO.homizy.sec[0].q = "“Co-living doesn't fail because of the spaces, but because of habits.”";
      IT.homizy.d = "Una stanza è solo l'inizio. Capire le abitudini, i bisogni e gli stili di vita delle persone è ciò che fa sentire un posto davvero giusto. HOMIZY collega queste intuizioni attraverso un'esperienza di matching personalizzata e un flusso di prenotazione senza attriti.";
   ENO.homizy.d = "A room is just the beginning. Understanding people's habits, needs and lifestyles is what makes a place feel right. HOMIZY connects these insights through a personalized matching experience and a frictionless booking flow.";
-  
+   IT.perii.d = "PERII colma il divario tra indipendenza e protezione attraverso un ecosistema digitale connesso, pensato per sostenere le persone che vivono con l'Alzheimer e chi si prende cura di loro.";
+  ENO.perii.d = "PERII bridges the gap between independence and protection through a connected digital ecosystem designed to support people living with Alzheimer's and the ones who care for them."; 
     IT.antianti.d = "Non tutto ciò che si rovina è destinato a essere buttato. Ispirata alla bellezza dell'imperfezione, ANTIANTI ripensa il rapporto tra moda e consumo attraverso un servizio in abbonamento costruito su riparazione, riuso e riscoperta.";
   ENO.antianti.d = "Not everything damaged is meant to be discarded. Inspired by the beauty of imperfection, ANTIANTI reimagines the relationship between fashion and consumption through a subscription service built around repair, reuse and rediscovery.";
     delete IT.antianti.sec[0].q;  delete ENO.antianti.sec[0].q;
