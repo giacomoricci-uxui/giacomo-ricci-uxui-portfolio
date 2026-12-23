@@ -81,6 +81,9 @@
  
     // ===== PERII: il dato dei caregiver entra nel discorso =====
   delete IT.perii.sec[0].st;    delete ENO.perii.sec[0].st;
+    delete IT.perii.sec[0].pts;   delete ENO.perii.sec[0].pts;
+  IT.perii.sec[0].t  += " Il wandering non è solo disorientamento. È un comportamento imprevedibile che espone le persone con Alzheimer a rischi seri e lascia i caregiver in uno stato costante di ansia e ipervigilanza: sempre in allerta, senza mai potersi rilassare, anche quando non succede nulla. È una paura che resta: il pensiero del «e se si allontana?» spesso impedisce alle famiglie di lasciare i propri cari soli, anche per brevi periodi. Anche una commissione veloce diventa motivo di preoccupazione. I caregiver di malati di Alzheimer in Italia sono 3 milioni, per lo più familiari del paziente.";
+  ENO.perii.sec[0].t += " Wandering is not just disorientation. It is an unpredictable behavior that exposes people with Alzheimer's to serious risks, and it leaves caregivers in a constant state of anxiety and hypervigilance: always alert, never able to relax, even when nothing is happening. It is a fear that stays: the thought of “what if they walk away?” often prevents families from leaving their loved ones alone, even for short periods of time. Even a quick errand becomes a source of worry. Alzheimer's caregivers in Italy number 3 million, most of them related to the patient.";
   IT.perii.sec[0].t  += " I caregiver di malati di Alzheimer in Italia sono 3 milioni, per lo più familiari del paziente.";
   ENO.perii.sec[0].t += " Alzheimer's caregivers in Italy number 3 million, most of them related to the patient.";
   
