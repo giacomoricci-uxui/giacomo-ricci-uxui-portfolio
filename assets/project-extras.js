@@ -649,7 +649,25 @@
       return seg.slice(0, at) + m[0] + seg.slice(at) + rest;
     };
   })();
-// ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
+  // ===== ANTIANTI: la citazione degli insight va sotto le due card della soluzione (Unlocking potential e Gradual challenges) =====
+  (function () {
+    var _secHTML2 = window.secHTML;
+    window.secHTML = function (o) {
+      var h = _secHTML2(o);
+      if (o !== P.antianti) return h;
+      var s1 = h.indexOf('<div class="sc" data-i="1"'), s2 = h.indexOf('<div class="sc" data-i="2"');
+      if (s1 < 0 || s2 < 0 || s2 < s1) return h;
+      var sec1 = h.slice(s1, s2), m = sec1.match(/<blockquote>[\s\S]*?<\/blockquote>/);
+      if (!m) return h;
+      var rest = h.slice(s2), ps = rest.indexOf('<div class="pts"');
+      if (ps < 0) return h;
+      var pe = rest.indexOf('</div></div>', ps);
+      if (pe < 0) return h;
+      pe += '</div></div>'.length;
+      return h.slice(0, s1) + sec1.replace(m[0], '') + rest.slice(0, pe) + m[0] + rest.slice(pe);
+    };
+  })();
+  // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
     var DESC = {
