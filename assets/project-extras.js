@@ -619,6 +619,20 @@
         '$1</p><div class="pts"><div class="pt"><h3>ZyMatch</h3><p>$2</p></div><div class="pt"><h3>ZyMate</h3><p>$3</p></div></div>');
       h = h.replace(/(<p class="d">[^<]*?)<br><br>(The first is[\s\S]*?)<br><br>(The second is[\s\S]*?)<\/p>/,
         '$1</p><div class="pts"><div class="pt"><h3>ZyMatch</h3><p>$2</p></div><div class="pt"><h3>ZyMate</h3><p>$3</p></div></div>');
+      
+            // la citazione della soluzione va tra le due card ZyMatch e ZyMate
+      if (!document.getElementById('zz-q')) { var stZ = document.createElement('style'); stZ.id = 'zz-q'; stZ.textContent = '#pv[data-proj="homizy"] .sc[data-i="2"] .pts{grid-template-columns:1fr!important}#pv[data-proj="homizy"] .sc[data-i="2"] .pts>blockquote{margin:16px 0;grid-column:1/-1}'; document.head.appendChild(stZ); }
+      var s2 = h.indexOf('<div class="sc" data-i="2"');
+      if (s2 > -1) {
+        var rest2 = h.slice(s2), e2 = rest2.indexOf('<div class="sc" data-i="3"');
+        var part = e2 > -1 ? rest2.slice(0, e2) : rest2, tail2 = e2 > -1 ? rest2.slice(e2) : '';
+        var q2 = part.match(/<blockquote>[\s\S]*?<\/blockquote>/), cut = part.indexOf('<div class="pt"><h3>ZyMate</h3>');
+        if (q2 && cut > -1) {
+          part = part.replace(q2[0], '');
+          part = part.slice(0, cut) + q2[0] + part.slice(cut);
+          h = h.slice(0, s2) + part + tail2;
+        }
+      }
       // la citazione della prima sezione va tra le due immagini
       var end = h.indexOf('<div class="sc" data-i="1"');
       if (end < 0) return h;
