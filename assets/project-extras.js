@@ -653,7 +653,7 @@
       return seg.slice(0, at) + m[0] + seg.slice(at) + rest;
     };
   })();
-  // ===== ANTIANTI: la citazione degli insight va sotto le due card della soluzione (Unlocking potential e Gradual challenges) =====
+    // ===== ANTIANTI: la citazione degli insight va tra la penultima e l'ultima immagine del progetto =====
   (function () {
     var _secHTML2 = window.secHTML;
     window.secHTML = function (o) {
@@ -663,12 +663,11 @@
       if (s1 < 0 || s2 < 0 || s2 < s1) return h;
       var sec1 = h.slice(s1, s2), m = sec1.match(/<blockquote>[\s\S]*?<\/blockquote>/);
       if (!m) return h;
-      var rest = h.slice(s2), ps = rest.indexOf('<div class="pts"');
-      if (ps < 0) return h;
-      var pe = rest.indexOf('</div></div>', ps);
-      if (pe < 0) return h;
-      pe += '</div></div>'.length;
-      return h.slice(0, s1) + sec1.replace(m[0], '') + rest.slice(0, pe) + m[0] + rest.slice(pe);
+      var rest = h.slice(s2), nx = rest.indexOf('<div class="sc"', 10);
+      var sec2 = nx > -1 ? rest.slice(0, nx) : rest, after = nx > -1 ? rest.slice(nx) : '';
+      var at = sec2.lastIndexOf('<figure');
+      if (at < 0 || sec2.indexOf('<figure') === at) return h;
+      return h.slice(0, s1) + sec1.replace(m[0], '') + sec2.slice(0, at) + m[0] + sec2.slice(at) + after;
     };
   })();
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
