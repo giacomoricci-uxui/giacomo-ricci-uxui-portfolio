@@ -93,6 +93,17 @@
   IT.perii.sec[1].t  = "Per capire le persone dietro questo vuoto, la ricerca ha unito interviste, desk research, lavoro sul campo e benchmark, coinvolgendo 8 caregiver intervistati, 2 neuropsicologi e 1 OSS di una struttura specializzata in Alzheimer. I caregiver hanno in media 62 anni e vivono il wandering come un pensiero frequente: la risposta doveva essere semplice e accessibile.";
   ENO.perii.sec[1].t = "To understand the people behind the gap, the research combined interviews, desk research, field work and a benchmark, involving 8 caregivers interviewed, 2 neuropsychologists and 1 care worker (OSS) in an Alzheimer's facility. Caregivers are 62 years old on average and live wandering as a frequent thought, so the answer had to be simple and accessible.";
   
+    // PERII: via tutta la sezione “Il problema” (titolo, testo, card e dati); le immagini, se ci sono, restano
+  IT.perii.sec[0].h = "";  ENO.perii.sec[0].h = "";
+  IT.perii.sec[0].t = "";  ENO.perii.sec[0].t = "";
+  delete IT.perii.sec[0].pts;  delete ENO.perii.sec[0].pts;
+  delete IT.perii.sec[0].st;   delete ENO.perii.sec[0].st;
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent = '#pv[data-proj="perii"] .sc[data-i="0"] h2:empty,#pv[data-proj="perii"] .sc[data-i="0"] .d:empty{display:none}#pv[data-proj="perii"] .sc[data-i="0"]:not(:has(figure)){display:none}';
+    document.head.appendChild(sp);
+  })();
+  
   // Sunto dei bisogni mostrato nelle card della home
   var NEEDS = {
     homizy: ['Compatibility between people and social needs.', 'Compatibilità tra persone e bisogni sociali.'],
