@@ -719,6 +719,31 @@
     };
   })();
   
+    // ===== PERII (La soluzione): due card a tutta larghezza con due citazioni blu in mezzo =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent = '#pv[data-proj="perii"] .sc[data-i="2"] div.pts{grid-template-columns:1fr!important}';
+    document.head.appendChild(sp);
+    var QQ = [
+      ['\u201cReal-time location. Caregivers can monitor the patient\u2019s location at any moment.\u201d', '\u201cSafe zones. Caregivers set predefined boundaries around places where the patient can move freely.\u201d'],
+      ['\u00abPosizione in tempo reale. I caregiver possono monitorare la posizione del paziente in qualsiasi momento.\u00bb', '\u00abZone sicure. I caregiver impostano confini predefiniti attorno ai luoghi in cui il paziente può muoversi liberamente.\u00bb']
+    ];
+    var _secHTML4 = window.secHTML;
+    window.secHTML = function (o) {
+      var h = _secHTML4(o);
+      if (o !== P.perii) return h;
+      var s2 = h.indexOf('<div class="sc" data-i="2"');
+      if (s2 < 0) return h;
+      var e2 = h.indexOf('<div class="sc"', s2 + 10);
+      if (e2 < 0) e2 = h.length;
+      var seg = h.slice(s2, e2), re = /<div class="pt[ "]/g, a = re.exec(seg), b = re.exec(seg);
+      if (!a || !b) return h;
+      var q = QQ[isIt() ? 1 : 0];
+      seg = seg.slice(0, b.index) + '</div><blockquote>' + q[0] + '</blockquote><blockquote>' + q[1] + '</blockquote><div class="pts">' + seg.slice(b.index);
+      return h.slice(0, s2) + seg + h.slice(e2);
+    };
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
