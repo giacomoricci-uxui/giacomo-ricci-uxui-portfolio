@@ -746,6 +746,57 @@
     };
   })();
   
+  // ===== SCORRIMENTO FLUIDO (rotellina del mouse): homepage e pagine progetto =====
+  (function () {
+    var TAU  = 120;   // morbidezza in millisecondi: più alto = più lento e fluido (80 = reattivo, 180 = molto morbido)
+    var MULT = 1;     // quanto si sposta a ogni scatto della rotellina (1 = normale, 1.3 = più veloce)
+    if (reduceMotion || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+
+    function make(target) {
+      var cur = 0, goal = 0, raf = 0, last = 0;
+      function pos() { return target ? target.scrollTop : (window.pageYOffset || document.documentElement.scrollTop); }
+      function max() { return target ? target.scrollHeight - target.clientHeight : document.documentElement.scrollHeight - window.innerHeight; }
+      function set(y) { if (target) target.scrollTop = y; else window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+      function tick(now) {
+        var dt = last ? Math.min(64, now - last) : 16;
+        last = now;
+        var d = goal - cur;
+        if (Math.abs(d) < 0.4) { cur = goal; set(cur); raf = 0; last = 0; return; }
+        cur += d * (1 - Math.exp(-dt / TAU));
+        set(cur);
+        raf = requestAnimationFrame(tick);
+      }
+      return function (e) {
+        if (e.ctrlKey || e.defaultPrevented || e.shiftKey) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.target.closest && e.target.closest('#msgs,textarea,input,select')) return;
+        var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1) * MULT;
+        if (!dy) return;
+        if (!raf) { cur = pos(); goal = cur; }
+        var m = max();
+        if (m <= 0) return;
+        e.preventDefault();
+        goal = Math.max(0, Math.min(m, goal + dy));
+        if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
+      };
+    }
+
+    var onPage = make(null);
+    var pvEl = el('pv');
+    var onPv = pvEl ? make(pvEl) : null;
+    function pvOpen() { return pvEl && !pvEl.hidden; }
+    function loading() { return !!document.querySelector('.fx-load.on'); }
+
+    window.addEventListener('wheel', function (e) {
+      if (pvOpen() || loading()) return;
+      onPage(e);
+    }, { passive: false });
+    if (pvEl) pvEl.addEventListener('wheel', function (e) {
+      if (loading()) return;
+      onPv(e);
+    }, { passive: false });
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
