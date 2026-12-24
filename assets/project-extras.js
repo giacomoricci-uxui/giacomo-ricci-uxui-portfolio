@@ -104,6 +104,7 @@
     document.head.appendChild(sp);
   })();
   
+   delete IT.perii.sec[2].q;  delete ENO.perii.sec[2].q;
   // Sunto dei bisogni mostrato nelle card della home
   var NEEDS = {
     homizy: ['Compatibility between people and social needs.', 'Compatibilità tra persone e bisogni sociali.'],
