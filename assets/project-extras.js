@@ -739,7 +739,9 @@
       var seg = h.slice(s2, e2), re = /<div class="pt[ "]/g, a = re.exec(seg), b = re.exec(seg);
       if (!a || !b) return h;
       var q = QQ[isIt() ? 1 : 0];
-      seg = seg.slice(0, b.index) + '</div><blockquote>' + q[0] + '</blockquote><blockquote>' + q[1] + '</blockquote><div class="pts">' + seg.slice(b.index);
+           var rest = seg.slice(b.index), f = rest.indexOf('<figure'), bq = '<blockquote>' + q[1] + '</blockquote>';
+      rest = f < 0 ? rest + bq : rest.slice(0, f) + bq + rest.slice(f);
+      seg = seg.slice(0, b.index) + '</div><blockquote>' + q[0] + '</blockquote><div class="pts">' + rest; + '</div><blockquote>' + q[0] + '</blockquote><blockquote>' + q[1] + '</blockquote><div class="pts">' + seg.slice(b.index);
       return h.slice(0, s2) + seg + h.slice(e2);
     };
   })();
