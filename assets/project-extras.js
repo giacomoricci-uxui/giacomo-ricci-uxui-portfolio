@@ -108,6 +108,13 @@
    delete IT.perii.sec[2].q;  delete ENO.perii.sec[2].q;
     IT.perii.sec[2].pts  = [IT.perii.sec[2].pts[2],  IT.perii.sec[2].pts[3],  IT.perii.sec[2].pts[0],  IT.perii.sec[2].pts[1]];
   ENO.perii.sec[2].pts = [ENO.perii.sec[2].pts[2], ENO.perii.sec[2].pts[3], ENO.perii.sec[2].pts[0], ENO.perii.sec[2].pts[1]];
+    // ===== PERII (La soluzione): restano le due card larghe; le altre due diventano citazioni =====
+  [IT, ENO].forEach(function (D) {
+    var s = D.perii.sec[2];
+    var A = s.pts.filter(function (a) { return /^(Avvisi immediati|Instant alerts)$/.test(a[0]); });
+    var B = s.pts.filter(function (a) { return /^(Un braccialetto|A bracelet)/.test(a[0]); });
+    s.pts = A.concat(B);
+  });
   // Sunto dei bisogni mostrato nelle card della home
   var NEEDS = {
     homizy: ['Compatibility between people and social needs.', 'Compatibilità tra persone e bisogni sociali.'],
