@@ -688,6 +688,27 @@
       return h.slice(0, s1) + sec1.replace(m[0], '') + sec2.slice(0, at) + m[0] + sec2.slice(at) + after;
     };
   })();
+    // ===== ANTIANTI (La soluzione): le due card a tutta larghezza, con la frase in mezzo =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent = '#pv[data-proj="antianti"] .sc[data-i="2"] div.pts{grid-template-columns:1fr!important}#pv[data-proj="antianti"] .sc[data-i="2"] .pts blockquote{margin:12px 0;grid-column:1/-1}';
+    document.head.appendChild(sp);
+    var Q = ['\u201cThe goal is to shift compulsive buying behavior toward an opportunity for redesign.\u201d', '\u00abL\u2019obiettivo è spostare l\u2019atteggiamento compulsivo di acquisto verso una opportunità di redesign.\u00bb'];
+    var _secHTML3 = window.secHTML;
+    window.secHTML = function (o) {
+      var h = _secHTML3(o);
+      if (o !== P.antianti) return h;
+      var s2 = h.indexOf('<div class="sc" data-i="2"');
+      if (s2 < 0) return h;
+      var e2 = h.indexOf('<div class="sc"', s2 + 10);
+      if (e2 < 0) e2 = h.length;
+      var seg = h.slice(s2, e2), re = /<div class="pt[ "]/g, a = re.exec(seg), b = re.exec(seg);
+      if (!a || !b) return h;
+      seg = seg.slice(0, b.index) + '<blockquote>' + Q[isIt() ? 1 : 0] + '</blockquote>' + seg.slice(b.index);
+      return h.slice(0, s2) + seg + h.slice(e2);
+    };
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
