@@ -301,7 +301,7 @@
     var X = { card: ',transform .2s,box-shadow .2s', stat: ',transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s' };
     st2.textContent =
       '.ur{opacity:0;translate:0 30px;filter:blur(10px);transition:' + TOUT + '}' +
-      '.ur.ur-in{opacity:1;translate:0 0;filter:blur(0px);transition:' + TIN + '}' +
+            '.ur.ur-in{opacity:1;translate:0 0;filter:none;transition:' + TIN + '}' +
       '.card.ur,.btn.ur{transition:' + TOUT + X.card + '}.card.ur.ur-in,.btn.ur.ur-in{transition:' + TIN + X.card + '}' +
       '.stat.ur{transition:' + TOUT + X.stat + '}.stat.ur.ur-in{transition:' + TIN + X.stat + '}' +
       '@media(prefers-reduced-motion:reduce){.ur{opacity:1;translate:none;filter:none;transition:none}}';
