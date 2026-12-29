@@ -782,6 +782,39 @@
     }, { passive: true });
   })();
 
+  // ===== HOME: i tre pulsanti sotto la presentazione diventano About / Projects / Resume =====
+  (function () {
+    var LAB = { en: ['About', 'Projects', 'Resume'], it: ['Chi sono', 'Progetti', 'CV'] };
+    var GO = ['#about', '#work', 'assets/Giacomo_Ricci_CV_2026.pdf'];
+    var sp = document.createElement('style');
+    sp.textContent = '#intro-chips span[data-go]{cursor:pointer}';
+    document.head.appendChild(sp);
+    function render() {
+      var box = document.getElementById('intro-chips');
+      if (!box) return false;
+      var L = LAB[isIt() ? 'it' : 'en'];
+      box.innerHTML = L.map(function (t, i) { return '<span data-go="' + GO[i] + '" role="link" tabindex="0">' + t + '</span>'; }).join('');
+      return true;
+    }
+    function go(el) {
+      var g = el.getAttribute('data-go');
+      if (g.charAt(0) === '#') { var t = document.querySelector(g); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else window.open(g, '_blank', 'noopener');
+    }
+    document.addEventListener('click', function (e) {
+      var s = e.target.closest && e.target.closest('#intro-chips span[data-go]');
+      if (s) go(s);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var s = e.target.closest && e.target.closest('#intro-chips span[data-go]');
+      if (s) go(s);
+    });
+    document.addEventListener('langchange', function () { setTimeout(render, 30); });
+    var tries = 0;
+    (function wait() { if (render() || ++tries > 40) return; setTimeout(wait, 150); })();
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
