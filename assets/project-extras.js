@@ -746,82 +746,14 @@
     };
   })();
   
-  // ===== SCORRIMENTO FLUIDO (rotellina del mouse): homepage e pagine progetto =====
-  (function () {
-    var TAU  = 120;   // morbidezza in millisecondi: più alto = più lento e fluido (80 = reattivo, 180 = molto morbido)
-    var MULT = 1;     // quanto si sposta a ogni scatto della rotellina (1 = normale, 1.3 = più veloce)
-    if (reduceMotion || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-
-    function make(target) {
-      var cur = 0, goal = 0, raf = 0, last = 0;
-      function pos() { return target ? target.scrollTop : (window.pageYOffset || document.documentElement.scrollTop); }
-      function max() { return target ? target.scrollHeight - target.clientHeight : document.documentElement.scrollHeight - window.innerHeight; }
-      function set(y) { if (target) target.scrollTop = y; else window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
-      function tick(now) {
-        var dt = last ? Math.min(64, now - last) : 16;
-        last = now;
-        var d = goal - cur;
-        if (Math.abs(d) < 0.4) { cur = goal; set(cur); raf = 0; last = 0; return; }
-        cur += d * (1 - Math.exp(-dt / TAU));
-        set(cur);
-        raf = requestAnimationFrame(tick);
-      }
-      return function (e) {
-                if (e.deltaMode === 0 && (Math.abs(e.deltaY) < 40 || e.deltaY % 1 !== 0)) make.tp = Date.now();
-        if (Date.now() - (make.tp || 0) < 500) return;
-        if (e.ctrlKey || e.defaultPrevented || e.shiftKey) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        if (e.target.closest && e.target.closest('#msgs,textarea,input,select')) return;
-        var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1) * MULT;
-        if (!dy) return;
-        if (!raf) { cur = pos(); goal = cur; }
-        var m = max();
-        if (m <= 0) return;
-        e.preventDefault();
-        goal = Math.max(0, Math.min(m, goal + dy));
-        if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
-      };
-    }
-
-    var onPage = make(null);
-    var pvEl = el('pv');
-    var onPv = pvEl ? make(pvEl) : null;
-    function pvOpen() { return pvEl && !pvEl.hidden; }
-    function loading() { return !!document.querySelector('.fx-load.on'); }
-
-    window.addEventListener('wheel', function (e) {
-      if (pvOpen() || loading()) return;
-      onPage(e);
-    }, { passive: false });
-    if (pvEl) pvEl.addEventListener('wheel', function (e) {
-      if (loading()) return;
-      onPv(e);
-    }, { passive: false });
-  })();
-  
-  // ===== PRESTAZIONI: niente sfocature in tempo reale; durante lo scorrimento le card non reagiscono al cursore =====
+  // ===== SCORRIMENTO HOME (versione unica): leggero, senza ascoltatori che bloccano lo scroll =====
   (function () {
     var sp = document.createElement('style');
     sp.textContent =
       '.card,.stat,.pt,.ct,nav,.ovh,.btn,.pill,.cbar,.cpanel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
       'nav,.ovh{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}' +
-      'html.is-scrolling #grid{pointer-events:none!important}';
-    document.head.appendChild(sp);
-    var root = document.documentElement, on = false, t = 0;
-    function stop() { on = false; root.classList.remove('is-scrolling'); }
-    window.addEventListener('scroll', function () {
-      if (!on) { on = true; root.classList.add('is-scrolling'); }
-      clearTimeout(t);
-      t = setTimeout(stop, 160);
-    }, { passive: true });
-  })();
-  
-  // ===== SCORRIMENTO HOME (definitivo): niente hover sulle card, niente sfocature, chips in pausa mentre si scorre =====
-  (function () {
-    var sp = document.createElement('style');
-    sp.textContent =
-      '.card,.stat,.pt,.ct,nav,.ovh,.btn,.pill,.cbar,.cpanel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
-      'nav,.ovh{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}' +
+      '.ur,.ur.ur-in{filter:none!important}' +
+      '#grid .card,#grid .card.ur,#grid .card.ur.ur-in{opacity:1!important;translate:none!important;transition:none!important}' +
       '#grid .card:hover,#grid .card:focus-visible{transform:none!important;box-shadow:var(--sh)!important}' +
       'html.sc-busy #grid{pointer-events:none!important}';
     document.head.appendChild(sp);
@@ -849,61 +781,7 @@
       t = setTimeout(end, 220);
     }, { passive: true });
   })();
-  
- // ===== HOME: le card compaiono UNA volta sola, senza sfocatura, identiche scorrendo in su o in giù =====
-  (function () {
-    var sp = document.createElement('style');
-    sp.textContent =
-      '.ur,.ur.ur-in{filter:none!important}' +
-      '#grid .card.ur{opacity:1!important;translate:0 0!important;transition:opacity .7s ease,translate .8s ease,transform .2s,box-shadow .2s!important}' +
-      '#grid .card.ur.hv-pre{opacity:0!important;translate:0 28px!important}';
-    document.head.appendChild(sp);
-    var grid = document.getElementById('grid');
-    if (!grid || reduceMotion || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.remove('hv-pre'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-    function arm() {
-      Array.prototype.forEach.call(grid.querySelectorAll('.card'), function (c) {
-        if (c._hv) return;
-        c._hv = 1;
-        c.classList.add('hv-pre');
-        io.observe(c);
-      });
-    }
-    arm();
-    if ('MutationObserver' in window) new MutationObserver(arm).observe(grid, { childList: true });
-  })();
-  
-  // ===== HOME: le card compaiono UNA volta sola, senza sfocatura, identiche scorrendo in su o in giù =====
-  (function () {
-    var sp = document.createElement('style');
-    sp.textContent =
-      '.ur,.ur.ur-in{filter:none!important}' +
-      '#grid .card.ur{opacity:1!important;translate:0 0!important;transition:opacity .7s ease,translate .8s ease,transform .2s,box-shadow .2s!important}' +
-      '#grid .card.ur.hv-pre{opacity:0!important;translate:0 28px!important}';
-    document.head.appendChild(sp);
-    var grid = document.getElementById('grid');
-    if (!grid || reduceMotion || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.remove('hv-pre'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-    function arm() {
-      Array.prototype.forEach.call(grid.querySelectorAll('.card'), function (c) {
-        if (c._hv) return;
-        c._hv = 1;
-        c.classList.add('hv-pre');
-        io.observe(c);
-      });
-    }
-    arm();
-    if ('MutationObserver' in window) new MutationObserver(arm).observe(grid, { childList: true });
-  })();
-  
+
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
