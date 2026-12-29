@@ -908,6 +908,33 @@
     };
   })();
   
+ // ===== TASTO INDIETRO: dissolvenza leggera e veloce (niente foto a pagina intera, niente blur) =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      '#pv.pv-fast{opacity:0!important;transform:none!important;filter:none!important;animation:none!important;pointer-events:none;transition:opacity .22s ease!important}';
+    document.head.appendChild(sp);
+    var busy = false;
+    window.closeP = function () {
+      var pv = el('pv');
+      if (!pv || pv.hidden || busy) return;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finish = function () {
+        pv.hidden = true;
+        document.body.style.overflow = '';
+        pv.classList.remove('pv-fast', 'pv-in', 'pv-out', 'is-closing');
+        busy = false;
+      };
+      if (reduce) { finish(); return; }
+      busy = true;
+      pv.classList.remove('pv-in', 'pv-out');
+      pv.classList.add('pv-fast');
+      setTimeout(finish, 230);
+    };
+    var b = el('pc');
+    if (b) b.onclick = window.closeP;
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
