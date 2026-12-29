@@ -767,6 +767,8 @@
         raf = requestAnimationFrame(tick);
       }
       return function (e) {
+                if (e.deltaMode === 0 && (Math.abs(e.deltaY) < 40 || e.deltaY % 1 !== 0)) make.tp = Date.now();
+        if (Date.now() - (make.tp || 0) < 500) return;
         if (e.ctrlKey || e.defaultPrevented || e.shiftKey) return;
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         if (e.target.closest && e.target.closest('#msgs,textarea,input,select')) return;
