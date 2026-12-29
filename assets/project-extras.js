@@ -890,6 +890,24 @@
     nav.insertBefore(box, nav.firstChild);
   })();
   
+  // ===== APERTURA PROGETTO: compare subito, senza animazione d'ingresso e senza ricalcoli della pagina sotto =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      'html,html:has(#pv:not([hidden])){scrollbar-gutter:auto!important;scrollbar-width:auto!important}' +
+      '#pv:not(.pv-out):not(.is-closing){animation:none!important;opacity:1!important;transform:none!important}';
+    document.head.appendChild(sp);
+    var _open = window.openP;
+    if (typeof _open !== 'function') return;
+    window.openP = function (k) {
+      _open(k);
+      requestAnimationFrame(function () {
+        var p = el('pv');
+        if (p && !p.hidden && p.scrollTop === 0) { p.scrollTop = 1; p.scrollTop = 0; }
+      });
+    };
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
