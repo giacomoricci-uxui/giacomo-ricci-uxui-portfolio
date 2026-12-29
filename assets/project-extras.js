@@ -855,7 +855,7 @@
       // stesso aspetto dei tag delle card; il testo va a capo dentro la chip e non esce mai
       '.card .fl span{position:absolute;left:0;top:0;display:block;box-sizing:border-box;width:max-content;max-width:58%;white-space:normal;overflow-wrap:anywhere;word-break:normal;' +
         'font-size:12px;padding:3px 10px;border:1px solid var(--ln);border-radius:99px;color:var(--mu);' +
-        'background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);' +
+                'background:color-mix(in srgb,var(--card) 94%,transparent);' +
         'opacity:0;will-change:transform,opacity;--fx:0;color:color-mix(in srgb,#2a85ec calc(var(--fx) * 100%),var(--mu))}' +
       '.card .fl span::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid color-mix(in srgb,#2a85ec 45%,transparent);box-shadow:0 0 18px rgba(42,133,236,.12);opacity:var(--fx);pointer-events:none}' +
       // il tag in basso (coliving, app fashion, health) va a destra, sullo stesso asse verticale dell'anno 2026
