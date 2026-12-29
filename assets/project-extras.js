@@ -815,6 +815,31 @@
     (function wait() { if (render() || ++tries > 40) return; setTimeout(wait, 150); })();
   })();
   
+  // ===== HOME: scritta a scorrimento (tipo insegna LED, leggera) nella fascia in alto =====
+  (function () {
+    var nav = document.querySelector('nav .w');
+    if (!nav || document.getElementById('mq')) return;
+    var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
+    var sp = document.createElement('style');
+    sp.textContent =
+      '#mq{position:relative;overflow:hidden;width:min(560px,calc(100% - 150px));height:26px;display:flex;align-items:center;' +
+        '-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
+      '#mq .mq-t{display:flex;align-items:center;width:max-content;will-change:transform;animation:mq-run 40s linear infinite}' +
+      '#mq .mq-i{display:inline-flex;align-items:center;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:.04em;line-height:26px;' +
+        'background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:.9}' +
+      '#mq .mq-i::after{content:"";display:inline-block;width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--az);opacity:.55}' +
+      '@keyframes mq-run{from{transform:translateX(-50%)}to{transform:translateX(0)}}' +
+      '@media(prefers-reduced-motion:reduce){#mq .mq-t{animation:none}}';
+    document.head.appendChild(sp);
+    var items = '';
+    for (var r = 0; r < 4; r++) WORDS.forEach(function (w) { items += '<span class="mq-i">' + w + '</span>'; });
+    var box = document.createElement('div');
+    box.id = 'mq';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<div class="mq-t">' + items + '</div>';
+    nav.insertBefore(box, nav.firstChild);
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
