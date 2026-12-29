@@ -816,6 +816,40 @@
     }, { passive: true });
   })();
   
+  // ===== SCORRIMENTO HOME (definitivo): niente hover sulle card, niente sfocature, chips in pausa mentre si scorre =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      '.card,.stat,.pt,.ct,nav,.ovh,.btn,.pill,.cbar,.cpanel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
+      'nav,.ovh{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}' +
+      '#grid .card:hover,#grid .card:focus-visible{transform:none!important;box-shadow:var(--sh)!important}' +
+      'html.sc-busy #grid{pointer-events:none!important}';
+    document.head.appendChild(sp);
+    var root = document.documentElement, scrolling = false, t = 0;
+    function cards() { return document.querySelectorAll('#grid .card'); }
+    function seen(c) { var r = c.getBoundingClientRect(), v = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0); return v >= r.height * 0.35; }
+    function wrap(c) {
+      if (!c._flSet || c._flSet === c._mine) return;
+      var orig = c._flSet;
+      c._orig = orig; c._want = seen(c);
+      c._mine = function (v) { c._want = v; orig(v && !scrolling); };
+      c._flSet = c._mine;
+    }
+    function begin() {
+      scrolling = true; root.classList.add('sc-busy');
+      Array.prototype.forEach.call(cards(), function (c) { wrap(c); if (c._orig) c._orig(false); });
+    }
+    function end() {
+      scrolling = false; root.classList.remove('sc-busy');
+      Array.prototype.forEach.call(cards(), function (c) { if (c._orig) c._orig(!!c._want); });
+    }
+    window.addEventListener('scroll', function () {
+      if (!scrolling) begin();
+      clearTimeout(t);
+      t = setTimeout(end, 220);
+    }, { passive: true });
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
