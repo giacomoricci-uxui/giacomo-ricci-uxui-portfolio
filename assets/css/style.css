@@ -203,4 +203,4 @@ html .w,html .ovh,html .pv{padding-left:max(24px,env(safe-area-inset-left,0px));
   html a.qr .qrt::after{content:"Open the prototype";font-size:15px;font-weight:500}
   html[lang="it"] a.qr .qrt::after{content:"Apri il prototipo"}
 }
-#intro-chips span[data-go]{color:#fff;font-weight:500;padding:8px 20px;background-image:var(--sheen),var(--gb);background-color:transparent;border-color:rgba(255,255,255,.4);box-shadow:var(--sh)}
+
