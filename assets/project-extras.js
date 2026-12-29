@@ -799,6 +799,23 @@
     }, { passive: false });
   })();
   
+  // ===== PRESTAZIONI: niente sfocature in tempo reale; durante lo scorrimento le card non reagiscono al cursore =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      '.card,.stat,.pt,.ct,nav,.ovh,.btn,.pill,.cbar,.cpanel{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
+      'nav,.ovh{background:color-mix(in srgb,var(--bg) 92%,transparent)!important}' +
+      'html.is-scrolling #grid{pointer-events:none!important}';
+    document.head.appendChild(sp);
+    var root = document.documentElement, on = false, t = 0;
+    function stop() { on = false; root.classList.remove('is-scrolling'); }
+    window.addEventListener('scroll', function () {
+      if (!on) { on = true; root.classList.add('is-scrolling'); }
+      clearTimeout(t);
+      t = setTimeout(stop, 160);
+    }, { passive: true });
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
