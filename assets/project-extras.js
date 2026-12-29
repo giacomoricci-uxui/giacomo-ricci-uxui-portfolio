@@ -877,6 +877,33 @@
     if ('MutationObserver' in window) new MutationObserver(arm).observe(grid, { childList: true });
   })();
   
+  // ===== HOME: le card compaiono UNA volta sola, senza sfocatura, identiche scorrendo in su o in giù =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      '.ur,.ur.ur-in{filter:none!important}' +
+      '#grid .card.ur{opacity:1!important;translate:0 0!important;transition:opacity .7s ease,translate .8s ease,transform .2s,box-shadow .2s!important}' +
+      '#grid .card.ur.hv-pre{opacity:0!important;translate:0 28px!important}';
+    document.head.appendChild(sp);
+    var grid = document.getElementById('grid');
+    if (!grid || reduceMotion || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.remove('hv-pre'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    function arm() {
+      Array.prototype.forEach.call(grid.querySelectorAll('.card'), function (c) {
+        if (c._hv) return;
+        c._hv = 1;
+        c.classList.add('hv-pre');
+        io.observe(c);
+      });
+    }
+    arm();
+    if ('MutationObserver' in window) new MutationObserver(arm).observe(grid, { childList: true });
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
