@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,h4,.r,.m,.stat b,blockquote{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;width:fit-content;max-width:100%}
 .w{max-width:1100px;margin:0 auto;padding:0 24px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;padding:14px 0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-nav .w{display:flex;justify-content:center;align-items:center;gap:8px}
+nav .w{display:flex;justify-content:center;align-items:center;gap:8px;min-height:41px}
 .btn,.pill{font:inherit;font-weight:500;cursor:pointer;border-radius:99px;transition:transform .2s,box-shadow .2s;display:inline-block;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .pill{font-size:15px;padding:8px 20px;color:var(--bl);background-image:var(--sheen);background-color:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid color-mix(in srgb,var(--az) 55%,transparent);box-shadow:var(--sh)}
 .pill.on,.b .acts .pill{color:#fff;background-image:var(--sheen),var(--gb);border-color:rgba(255,255,255,.4)}
