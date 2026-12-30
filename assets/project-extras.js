@@ -983,6 +983,72 @@
     nav.insertBefore(box, nav.firstChild);
   })();
   
+  // ===== PAGINA PROGETTO (definitivo): apertura sicura, scorrimento leggero, tasto Back delicato =====
+  (function () {
+    var css =
+      // 1) barra di scorrimento tutta a destra e nessun salto in apertura/chiusura
+      'html:has(#pv:not([hidden])){overflow:hidden!important;scrollbar-gutter:stable!important}' +
+      '#pv{right:auto!important;width:100vw!important}' +
+      // 2) con il progetto aperto, quello che sta dietro si ferma (alone del cursore, scritta in alto)
+      'html:has(#pv:not([hidden])) .halo-layer{display:none!important}' +
+      'html:has(#pv:not([hidden])) #mq3 .mq3-t{animation-play-state:paused}' +
+      // 3) dissolvenza dei blocchi mentre scorri: la fa il browser da solo (nessun calcolo in JavaScript)
+      '@supports (animation-timeline: view()){' +
+        '@keyframes pvfade{from{opacity:1;transform:none}to{opacity:0;transform:scale(.94)}}' +
+        '#pt,#pm,#pd,#pi,#ps .sc>h2,#ps .sc>.d,#ps .sc>blockquote,#ps .sc>figure,#ps .stat,#ps .pt,#ps>figure,#ps>p{' +
+          'animation:pvfade linear both;animation-timeline:view();animation-range:exit 15% exit 95%}' +
+        '#ps .ur,#ps .ur *{animation:none!important}' +
+      '}' +
+      '@media(prefers-reduced-motion:reduce){#pt,#pm,#pd,#pi,#ps *{animation:none!important}}' +
+      // 4) tasto Back: dissolvenza delicata, con un minuscolo allontanamento
+      '#pv.pv-soft:not(.pv-out):not(.is-closing){opacity:0!important;transform:scale(.985) translateY(10px)!important;filter:none!important;animation:none!important;pointer-events:none;' +
+        'transition:opacity .5s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.22,1,.36,1)!important}';
+    var sp = document.createElement('style');
+    sp.textContent = css;
+    document.head.appendChild(sp);
+
+    // Apertura sicura: immagini subito (niente attesa del caricamento "pigro") e qualche risveglio del disegno mentre il loader sfuma
+    var _open = window.openP;
+    if (typeof _open === 'function') {
+      window.openP = function (k) {
+        _open(k);
+        Array.prototype.forEach.call(document.querySelectorAll('#ps img'), function (im) { im.loading = 'eager'; });
+        [60, 250, 500, 800, 1200].forEach(function (ms) { setTimeout(wake, ms); });
+      };
+    }
+    function wake() {
+      var p = el('pv');
+      if (!p || p.hidden) return;
+      p.style.setProperty('opacity', '.999', 'important');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          p.style.removeProperty('opacity');
+          if (p.scrollTop === 0) { p.scrollTop = 1; p.scrollTop = 0; }
+        });
+      });
+    }
+
+    // Tasto Back (e tasto Esc): dissolvenza morbida, poi si chiude
+    var busy = false;
+    window.closeP = function () {
+      var pv = el('pv');
+      if (!pv || pv.hidden || busy) return;
+      var finish = function () {
+        pv.hidden = true;
+        document.body.style.overflow = '';
+        pv.classList.remove('pv-soft', 'pv-fast', 'pv-in', 'pv-out', 'is-closing');
+        busy = false;
+      };
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+      busy = true;
+      pv.classList.remove('pv-in', 'pv-out', 'pv-fast');
+      pv.classList.add('pv-soft');
+      setTimeout(finish, 540);
+    };
+    var b = el('pc');
+    if (b) b.onclick = window.closeP;
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
