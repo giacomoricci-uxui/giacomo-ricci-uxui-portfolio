@@ -908,6 +908,40 @@
     }).observe(pv, { attributes: true, attributeFilter: ['hidden'] });
   })();
   
+  // ===== BARRA DI SCORRIMENTO DEL PROGETTO tutta a destra + SCRITTA ALTA piu' leggera e con sfumatura =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      // 1) niente spazio riservato alla barra della home mentre il progetto e' aperto: la barra del progetto va al bordo destro
+      'html:has(#pv:not([hidden])){scrollbar-gutter:auto!important}' +
+      // 2) fascia in alto: fondo pieno e livello proprio, cosi' le card sotto non la rallentano
+      'nav{background:var(--bg)!important;transform:translateZ(0);isolation:isolate}' +
+      // 3) nuova scritta a scorrimento
+      '#mq2{position:relative;overflow:hidden;contain:paint;isolation:isolate;width:min(560px,calc(100% - 150px));height:30px;display:flex;align-items:center;' +
+        '-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
+      '#mq2 .mq2-t{display:flex;align-items:center;width:max-content;will-change:transform;backface-visibility:hidden;animation:mq2-run 40s linear infinite}' +
+      '#mq2 .mq2-i{display:inline-flex;align-items:center;white-space:nowrap}' +
+      '#mq2 .mq2-w{display:inline-block;font-size:15px;font-weight:500;letter-spacing:.04em;line-height:30px;padding:0 2px;' +
+        'background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:.92}' +
+      '#mq2 .mq2-d{display:block;width:4px;height:4px;margin:0 26px;border-radius:50%;background:var(--tx);opacity:.75}' +
+      '@keyframes mq2-run{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}' +
+      '@media(prefers-reduced-motion:reduce){#mq2 .mq2-t{animation:none}}';
+    document.head.appendChild(sp);
+
+    var old = document.getElementById('mq');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var nav = document.querySelector('nav .w');
+    if (!nav || document.getElementById('mq2')) return;
+    var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
+    var items = '';
+    for (var r = 0; r < 4; r++) WORDS.forEach(function (w) { items += '<span class="mq2-i"><span class="mq2-w">' + w + '</span><i class="mq2-d"></i></span>'; });
+    var box = document.createElement('div');
+    box.id = 'mq2';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<div class="mq2-t">' + items + '</div>';
+    nav.insertBefore(box, nav.firstChild);
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
