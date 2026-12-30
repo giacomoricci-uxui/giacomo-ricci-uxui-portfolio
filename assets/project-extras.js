@@ -822,56 +822,6 @@
     var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
     var sp = document.createElement('style');
     sp.textContent =
-      '#mq{position:relative;overflow:hidden;width:min(560px,calc(100% - 150px));height:26px;display:flex;align-items:center;' +
-        '-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
-      '#mq .mq-t{display:flex;align-items:center;width:max-content;will-change:transform;animation:mq-run 40s linear infinite}' +
-      '#mq .mq-i{display:inline-flex;align-items:center;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:.04em;line-height:26px;' +
-        'background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:.9}' +
-      '#mq .mq-i::after{content:"";display:inline-block;width:5px;height:5px;margin:0 26px;border-radius:50%;background:var(--az);opacity:.55}' +
-      '@keyframes mq-run{from{transform:translateX(-50%)}to{transform:translateX(0)}}' +
-      '@media(prefers-reduced-motion:reduce){#mq .mq-t{animation:none}}';
-    document.head.appendChild(sp);
-    var items = '';
-    for (var r = 0; r < 4; r++) WORDS.forEach(function (w) { items += '<span class="mq-i">' + w + '</span>'; });
-    var box = document.createElement('div');
-    box.id = 'mq';
-    box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<div class="mq-t">' + items + '</div>';
-    nav.insertBefore(box, nav.firstChild);
-  })();
-  
- // ===== HOME: scritta a scorrimento (tipo insegna LED, leggera) nella fascia in alto =====
-  (function () {
-    var nav = document.querySelector('nav .w');
-    if (!nav || document.getElementById('mq')) return;
-    var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
-    var sp = document.createElement('style');
-    sp.textContent =
-      '#mq{position:relative;overflow:hidden;width:min(560px,calc(100% - 150px));height:30px;display:flex;align-items:center;' +
-        '-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
-      '#mq .mq-t{display:flex;align-items:center;width:max-content;will-change:transform;animation:mq-run 40s linear infinite}' +
-      '#mq .mq-i{display:inline-flex;align-items:center;white-space:nowrap;font-size:15px;font-weight:500;letter-spacing:.04em;line-height:30px;' +
-        'background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:.9}' +
-      '#mq .mq-i::after{content:"";display:inline-block;width:6px;height:6px;margin:0 28px;border-radius:50%;background:var(--bl);opacity:.75}' +
-      '@keyframes mq-run{from{transform:translateX(-50%)}to{transform:translateX(0)}}' +
-      '@media(prefers-reduced-motion:reduce){#mq .mq-t{animation:none}}';
-    document.head.appendChild(sp);
-    var items = '';
-    for (var r = 0; r < 4; r++) WORDS.forEach(function (w) { items += '<span class="mq-i">' + w + '</span>'; });
-    var box = document.createElement('div');
-    box.id = 'mq';
-    box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<div class="mq-t">' + items + '</div>';
-    nav.insertBefore(box, nav.firstChild);
-  })();
-  
-  // ===== HOME: scritta a scorrimento (tipo insegna LED, leggera) nella fascia in alto =====
-  (function () {
-    var nav = document.querySelector('nav .w');
-    if (!nav || document.getElementById('mq')) return;
-    var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
-    var sp = document.createElement('style');
-    sp.textContent =
       '#mq{position:relative;overflow:hidden;width:min(560px,calc(100% - 150px));height:30px;display:flex;align-items:center;' +
         '-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
       '#mq .mq-t{display:flex;align-items:center;width:max-content;will-change:transform;animation:mq-run 40s linear infinite}' +
@@ -981,7 +931,7 @@
     var KICK     = 6;      // quanto forte parte una chip quando il mouse si muove su di lei (più alto = parte più veloce)
     var MAXV     = 260;    // velocità massima di una chip colpita, in pixel al secondo
     var FRIC     = 520;    // quanto scivola dopo il colpo, in ms (più alto = scivola più a lungo)
-    var CALM     = 380;    // quanto ci mette a tornare al giro lento quando il mouse esce, in ms (più basso = più veloce)
+    var CALM     = 650;    // quanto ci mette a tornare al giro lento quando il mouse esce, in ms (più basso = più veloce)
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var st = document.createElement('style');
@@ -1011,7 +961,7 @@
       var chips = texts.map(function (t) {
         var e = document.createElement('span'); e.textContent = t; stage.appendChild(e);
         var w = function () { return 2 * Math.PI / rnd(PERIOD[0], PERIOD[1]); };
-        return { el: e, vis: 0, w: 0, h: 0, ox: 0, oy: 0, vx: 0, vy: 0, cx: 0, cy: 0,
+        return { el: e, vis: 0, w: 0, h: 0, ox: 0, oy: 0, vx: 0, vy: 0, ix: 0, iy: 0, cx: 0, cy: 0,
           // orbita ellittica inclinata, con raggio che respira e un piccolo scarto: circolare ma sempre diverso
           th: rnd(0, 6.28), om: w() * (Math.random() < 0.5 ? -1 : 1), rA: rnd(0.46, 0.60), rB: rnd(0.46, 0.60), tilt: rnd(0, 3.14),
           m1: [rnd(0, 6.28), w() * 1.2, rnd(0, 6.28), w() * 1.0], d1: [rnd(0, 6.28), w() * 1.3, rnd(0, 6.28), w() * 1.1] };
@@ -1031,8 +981,11 @@
       // Mouse fermo = nessuna nuova spinta. Appena il mouse esce dallo spazio delle chips, si fermano subito e tornano al giro lento (solo dove c'è un mouse).
       if (window.matchMedia && matchMedia('(hover: hover)').matches) {
         var lx = null, ly = null;
+        var rc = null, rcT = 0;
         card.addEventListener('mousemove', function (e) {
-          var r = stage.getBoundingClientRect(), sc = r.width / (stage.clientWidth || r.width) || 1,
+          var tn = performance.now();
+          if (!rc || tn - rcT > 120) { rc = stage.getBoundingClientRect(); rcT = tn; }
+          var r = rc, sc = r.width / (stage.clientWidth || r.width) || 1,
               px = (e.clientX - r.left) / sc, py = (e.clientY - r.top) / sc;
           if (px < 0 || py < 0 || px > S.W || py > S.H) { S.calm = true; lx = null; return; }
           S.calm = false;
@@ -1044,12 +997,11 @@
             if (c.vis < 0.3 || Math.abs(px - c.cx) > c.w / 2 + 8 || Math.abs(py - c.cy) > c.h / 2 + 8) return;
             var ax = c.cx - px, ay = c.cy - py, ad = Math.sqrt(ax * ax + ay * ay) || 1,
                 dx = ax / ad * 0.6 + mux * 0.4, dy = ay / ad * 0.6 + muy * 0.4, dl = Math.sqrt(dx * dx + dy * dy) || 1;
-            c.vx += dx / dl * q; c.vy += dy / dl * q;
-            var sp = Math.sqrt(c.vx * c.vx + c.vy * c.vy); if (sp > MAXV) { c.vx *= MAXV / sp; c.vy *= MAXV / sp; }
+            c.ix += dx / dl * q; c.iy += dy / dl * q;
           });
           kick();
         });
-        card.addEventListener('mouseleave', function () { S.calm = true; lx = null; kick(); });
+        card.addEventListener('mouseleave', function () { S.calm = true; lx = null; rc = null; kick(); });
       }
       card._flSet = function (v) { S.on = v; if (v) { measure(); S.t0 = 0; } kick(); };
       stages.push(S);
@@ -1089,8 +1041,20 @@
               x0 = Math.min(hw, S.W / 2), x1 = Math.max(S.W - hw, S.W / 2), y0 = Math.min(hh, S.H / 2), y1 = Math.max(S.H - hh, S.H / 2),
               cx = x0 + (x1 - x0) * u, cy = y0 + (y1 - y0) * v;
           // urto del cursore: sposta la chip dal suo giro, la fa scivolare e rimbalzare sulle pareti; a mouse uscito si ferma e rientra piano nel giro
+          if (c.ix || c.iy) {
+            var g = 1 - Math.exp(-dt / 110), tx = c.ix * g, ty = c.iy * g;
+            c.ix -= tx; c.iy -= ty; c.vx += tx; c.vy += ty;
+            if (Math.abs(c.ix) + Math.abs(c.iy) < 0.5) { c.ix = 0; c.iy = 0; }
+            var sp = Math.sqrt(c.vx * c.vx + c.vy * c.vy); if (sp > MAXV) { c.vx *= MAXV / sp; c.vy *= MAXV / sp; }
+          }
           if (c.ox || c.oy || c.vx || c.vy) {
-            if (S.calm) { c.vx = 0; c.vy = 0; var kk = Math.exp(-dt / CALM); c.ox *= kk; c.oy *= kk; if (Math.abs(c.ox) + Math.abs(c.oy) < 0.3) { c.ox = 0; c.oy = 0; } }
+            if (S.calm) {
+              c.ix = 0; c.iy = 0;
+              var fc = Math.exp(-dt / 180); c.vx *= fc; c.vy *= fc;
+              var kk = Math.exp(-dt / CALM); c.ox *= kk; c.oy *= kk;
+              c.ox += c.vx * dt / 1000; c.oy += c.vy * dt / 1000;
+              if (Math.abs(c.ox) + Math.abs(c.oy) < 0.3 && Math.abs(c.vx) + Math.abs(c.vy) < 4) { c.ox = 0; c.oy = 0; c.vx = 0; c.vy = 0; }
+            }
             else { var fr = Math.exp(-dt / FRIC); c.vx *= fr; c.vy *= fr; if (Math.abs(c.vx) + Math.abs(c.vy) < 4) { c.vx = 0; c.vy = 0; } c.ox += c.vx * dt / 1000; c.oy += c.vy * dt / 1000; }
             cx += c.ox; cy += c.oy;
             if (cx < x0) { c.ox += x0 - cx; cx = x0; c.vx = Math.abs(c.vx) * 0.92; } else if (cx > x1) { c.ox += x1 - cx; cx = x1; c.vx = -Math.abs(c.vx) * 0.92; }
@@ -1100,9 +1064,10 @@
           var fi = fxs[i], sc = 1 + (ZOOM - 1) * fi;
           cx += (S.W / 2 - cx) * APPROACH * fi; cy += (S.H / 2 - cy) * APPROACH * fi;
           c.el.style.transform = 'translate3d(' + (cx - c.w / 2).toFixed(1) + 'px,' + (cy - c.h / 2).toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
-          c.el.style.opacity = (c.vis * (1 - 0.12 * top * (1 - fi))).toFixed(3);
-          c.el.style.zIndex = fi > 0.5 ? '3' : '1';
-          c.el.style.setProperty('--fx', fi.toFixed(3));
+          var op = (c.vis * (1 - 0.12 * top * (1 - fi))).toFixed(2), fq = fi.toFixed(2), zi = fi > 0.5 ? '3' : '1';
+          if (c._op !== op) { c._op = op; c.el.style.opacity = op; }
+          if (c._zi !== zi) { c._zi = zi; c.el.style.zIndex = zi; }
+          if (c._fq !== fq) { c._fq = fq; c.el.style.setProperty('--fx', fq); }
         });
       });
       if (any) raf = requestAnimationFrame(frame); else last = 0;
