@@ -942,6 +942,47 @@
     nav.insertBefore(box, nav.firstChild);
   })();
   
+ // ===== SCRITTA ALTA fluida anche durante lo scorrimento (versione definitiva, contiene tutto) =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      // barra del progetto tutta a destra
+      'html:has(#pv:not([hidden])){scrollbar-gutter:auto!important}' +
+      // fascia in alto: fondo pieno, livello proprio
+      'nav{background:var(--bg)!important;transform:translateZ(0);isolation:isolate}' +
+      // l'alone azzurro che segue il cursore si nasconde mentre scorri (e ritorna morbido dopo): e' lui il pezzo piu' pesante
+      '.halo-layer{transition:opacity .45s ease}' +
+      'html.sc-busy .halo-layer{opacity:0!important;visibility:hidden;transition:none}' +
+      // scritta: niente maschera (costosa), le sfumature ai bordi sono due veli del colore dello sfondo
+      '#mq3{position:relative;overflow:hidden;contain:paint;width:min(560px,calc(100% - 150px));height:30px;display:flex;align-items:center}' +
+      '#mq3::before,#mq3::after{content:"";position:absolute;top:0;bottom:0;width:14%;z-index:2;pointer-events:none}' +
+      '#mq3::before{left:0;background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent))}' +
+      '#mq3::after{right:0;background:linear-gradient(270deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent))}' +
+      '#mq3 .mq3-t{display:flex;align-items:center;width:max-content;will-change:transform;backface-visibility:hidden;animation:mq3-run 40s linear infinite}' +
+      '#mq3 .mq3-i{display:inline-flex;align-items:center;white-space:nowrap}' +
+      '#mq3 .mq3-w{display:inline-block;font-size:15px;font-weight:500;letter-spacing:.04em;line-height:30px;padding:0 2px;' +
+        'background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:.92}' +
+      '#mq3 .mq3-d{display:block;width:4px;height:4px;margin:0 26px;border-radius:50%;background:var(--tx);opacity:.75}' +
+      '@keyframes mq3-run{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}' +
+      '@media(prefers-reduced-motion:reduce){#mq3 .mq3-t{animation:none}}';
+    document.head.appendChild(sp);
+
+    ['mq', 'mq2'].forEach(function (id) {
+      var o = document.getElementById(id);
+      if (o && o.parentNode) o.parentNode.removeChild(o);
+    });
+    var nav = document.querySelector('nav .w');
+    if (!nav || document.getElementById('mq3')) return;
+    var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
+    var items = '';
+    for (var r = 0; r < 4; r++) WORDS.forEach(function (w) { items += '<span class="mq3-i"><span class="mq3-w">' + w + '</span><i class="mq3-d"></i></span>'; });
+    var box = document.createElement('div');
+    box.id = 'mq3';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<div class="mq3-t">' + items + '</div>';
+    nav.insertBefore(box, nav.firstChild);
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
