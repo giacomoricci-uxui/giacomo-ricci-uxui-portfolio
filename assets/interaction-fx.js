@@ -23,7 +23,7 @@
     antianti: ['Anti Fashion Mobile App · UX/UI Project', 'App mobile Anti Fashion · Progetto UX/UI'],
     perii:    ['eHealth Mobile App · UX/UI Project', 'App mobile eHealth · Progetto UX/UI']
   };
-  var SCROLL_FX_ON = true;   // effetto dentro il progetto (rimpicciolisce e sfuma i blocchi già letti)
+  var SCROLL_FX_ON = false;   // effetto dentro il progetto (rimpicciolisce e sfuma i blocchi già letti)
   var SHRINK       = 0.16;   // di quanto si rimpiccioliscono alla fine (0.16 = -16%; 0 = niente)
   var BELOW_SHRINK = 0.04;   // leggerissimo rimpicciolimento dei blocchi in arrivo dal basso (0 = niente)
   var FOCUS        = 0.42;   // altezza della "linea di lettura" (0.3 = alta, 0.6 = bassa)
