@@ -885,6 +885,29 @@
     if (b) b.onclick = window.closeP;
   })();
   
+  // ===== PROGETTO APERTO: la home dietro si blocca (una sola barra) e le chips dietro si fermano =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      'html:has(#pv:not([hidden])){overflow:hidden!important;scrollbar-gutter:stable!important}';
+    document.head.appendChild(sp);
+    var pv = document.getElementById('pv');
+    if (!pv || !('MutationObserver' in window)) return;
+    var wasOpen = false;
+    function cards() { return Array.prototype.slice.call(document.querySelectorAll('#grid .card[data-p]')); }
+    new MutationObserver(function () {
+      var open = !pv.hidden;
+      if (open === wasOpen) return;
+      wasOpen = open;
+      cards().forEach(function (c) {
+        if (!c._flSet) return;
+        if (open) { c._flSet(false); return; }
+        var r = c.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) c._flSet(true);
+      });
+    }).observe(pv, { attributes: true, attributeFilter: ['hidden'] });
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
