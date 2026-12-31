@@ -1141,6 +1141,35 @@
     document.head.appendChild(sp);
   })();
   
+  // ===== PROGETTI: bottone cambio lingua in alto a destra nella barra, accanto a Back =====
+  (function () {
+    var bar = document.querySelector('#pv .ovh');
+    if (!bar || document.getElementById('pvl')) return;
+    var sp = document.createElement('style');
+    sp.textContent =
+      '#pv .ovh{display:flex;align-items:center;justify-content:space-between}' +
+      '#pvl{display:flex;flex:none;align-items:center;padding:3px;border-radius:999px;cursor:pointer;font:inherit;' +
+        'background:color-mix(in srgb,var(--card) 88%,var(--bg));border:1px solid var(--ln);box-shadow:0 4px 14px rgba(29,91,224,.14)}' +
+      '#pvl .pvl-o{display:block;padding:8px 13px;min-width:44px;text-align:center;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--mu);' +
+        'transition:background-color .35s,color .35s}' +
+      '#pvl .pvl-o::after{content:attr(data-t)}' +
+      '#pvl[data-lang="en"] .pvl-o:nth-child(1),#pvl[data-lang="it"] .pvl-o:nth-child(2){color:#fff;background-image:var(--sheen),var(--gb)}';
+    document.head.appendChild(sp);
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'pvl';
+    b.setAttribute('aria-label', 'Switch language / Cambia lingua');
+    b.innerHTML = '<span class="pvl-o" data-t="EN"></span><span class="pvl-o" data-t="IT"></span>';
+    bar.appendChild(b);
+    function cur() { return document.documentElement.lang === 'it' ? 'it' : 'en'; }
+    function sync() { b.setAttribute('data-lang', cur()); }
+    b.addEventListener('click', function () {
+      var real = document.querySelector('.lang-sw button[data-lang="' + (cur() === 'it' ? 'en' : 'it') + '"]');
+      if (real) real.click();
+    });
+    document.addEventListener('langchange', sync);
+    sync();
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
