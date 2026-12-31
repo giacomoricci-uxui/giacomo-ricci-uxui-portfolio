@@ -1402,6 +1402,75 @@
     measure();
   })();
   
+  // ===== IMMAGINI GRANDI: riduzione automatica nel browser (stessi file di GitHub, nessun caricamento) =====
+  // Le immagini inglesi arrivano fino a 4032 px: il computer le ridisegna a ogni fotogramma della dissolvenza.
+  // Qui le porto a 2000 px (piu' che sufficienti anche su schermo 4K) appena sono caricate, senza bloccare lo scorrimento.
+  (function () {
+    var LIMIT = 2200, TARGET = 2000, queue = [], busy = false;
+    function ok(img) {
+      return img && img.tagName === 'IMG' && img.complete && img.naturalWidth > LIMIT && !img.__shrunk &&
+        /^https?:/.test(img.currentSrc || img.src || '');
+    }
+    function idle(fn, ms) {
+      setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else fn(); }, ms || 0);
+    }
+    function done() { busy = false; idle(next, 150); }
+    function finish(img, canvas) {
+      canvas.toBlob(function (b) {
+        if (!b) return done();
+        var u = URL.createObjectURL(b), t = new Image();
+        t.onload = function () { img.src = u; done(); };
+        t.onerror = function () { URL.revokeObjectURL(u); done(); };
+        t.src = u;
+      }, 'image/webp', 0.9);
+    }
+    var lastScroll = 0;
+    document.addEventListener('scroll', function () { lastScroll = Date.now(); }, { capture: true, passive: true });
+    function next() {
+      if (busy || !queue.length) return;
+      // mentre scorri non faccio niente: riprovo quando la pagina e' ferma
+      if (Date.now() - lastScroll < 700) { idle(next, 350); return; }
+      var img = queue.shift();
+      if (!ok(img)) return next();
+      busy = true; img.__shrunk = true;
+      var w = TARGET, h = Math.round(img.naturalHeight * TARGET / img.naturalWidth);
+      var off = window.OffscreenCanvas && window.createImageBitmap;
+      try {
+        if (off) {
+          // tutto fuori dal thread principale: decodifica, ridimensionamento e codifica
+          createImageBitmap(img, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }).then(function (bm) {
+            var oc = new OffscreenCanvas(w, h); oc.getContext('2d').drawImage(bm, 0, 0); if (bm.close) bm.close();
+            return oc.convertToBlob({ type: 'image/webp', quality: 0.9 });
+          }).then(function (b) { swap(img, b); }, function () { slow(img, w, h); });
+          return;
+        }
+        slow(img, w, h);
+      } catch (e) { done(); }
+    }
+    function swap(img, b) {
+      if (!b) return done();
+      var u = URL.createObjectURL(b), t = new Image();
+      t.onload = function () { img.src = u; done(); };
+      t.onerror = function () { URL.revokeObjectURL(u); done(); };
+      t.src = u;
+    }
+    function slow(img, w, h) {
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d');
+      try {
+        if (window.createImageBitmap) {
+          // la decodifica avviene fuori dal thread principale: nessuno scatto
+          createImageBitmap(img, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' }).then(function (bm) {
+            x.drawImage(bm, 0, 0); if (bm.close) bm.close(); finish(img, c);
+          }, function () { x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h); finish(img, c); });
+        } else { x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h); finish(img, c); }
+      } catch (e) { done(); }
+    }
+    function add(img) { if (ok(img)) { queue.push(img); idle(next, 900); } }
+    document.addEventListener('load', function (e) { add(e.target); }, true);
+    Array.prototype.forEach.call(document.images, add);
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
