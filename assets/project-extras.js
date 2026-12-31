@@ -1302,8 +1302,9 @@
         '-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .5s cubic-bezier(.4,0,.2,1),border-color .5s,box-shadow .5s}' +
       '.tsw::after{content:"";position:absolute;inset:-7px -4px}' +
       '@media(min-width:641px){html body #th.tsw{right:max(24px,env(safe-area-inset-right,0px))}}' +
+      '@media(max-width:640px){html body #th.tsw{position:relative}}' +
       '.tsw .tsw-k{display:block;position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(6,20,51,.28),0 0 0 .5px rgba(6,20,51,.08);' +
-        'transform:translateX(0);transition:transform .55s cubic-bezier(.34,1.45,.64,1),background-color .4s}' +
+        'transform:translateX(0);transition:transform .6s cubic-bezier(.3,1.3,.55,1),background-color .4s}' +
       '.tsw svg{position:absolute;inset:5px;width:16px;height:16px;transition:opacity .35s ease,transform .6s cubic-bezier(.4,0,.2,1)}' +
       '.tsw .tsw-sun{opacity:1;transform:rotate(0) scale(1);color:var(--bl)}' +
       '.tsw .tsw-moon{opacity:0;transform:rotate(-70deg) scale(.5);color:#061433}' +
@@ -1314,7 +1315,14 @@
       '.tsw:active .tsw-k{width:30px}.tsw.is-dark:active .tsw-k{width:30px;transform:translateX(22px)}' +
       '.tsw:focus-visible{outline:2px solid var(--az);outline-offset:3px}' +
       '.tsw.tsw-init,.tsw.tsw-init *{transition:none!important}' +
-      'html.tsw-vt::view-transition-old(root),html.tsw-vt::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}' +
+      'html.tsw-vt::view-transition-old(root),html.tsw-vt::view-transition-new(root){animation-duration:.8s;animation-timing-function:cubic-bezier(.45,0,.2,1)}' +
+      /* il tasto esce dalla dissolvenza: la pallina scorre dal vivo mentre la pagina sfuma */
+      'html.tsw-vt #th.tsw{view-transition-name:tsw-a}html.tsw-vt #pvth.tsw{view-transition-name:tsw-b}' +
+      'html.tsw-vt::view-transition-group(tsw-a),html.tsw-vt::view-transition-group(tsw-b){animation:none}' +
+      'html.tsw-vt::view-transition-old(tsw-a),html.tsw-vt::view-transition-old(tsw-b){display:none}' +
+      'html.tsw-vt::view-transition-new(tsw-a),html.tsw-vt::view-transition-new(tsw-b){animation:none;opacity:1}' +
+      /* durante il passaggio la pagina riposa: niente aloni ne scritta in movimento */
+      'html.tsw-vt .halo-layer{visibility:hidden!important}html.tsw-vt #mq4{animation-play-state:paused!important}' +
       '@media(prefers-reduced-motion:reduce){.tsw,.tsw *{transition:none!important}}';
     document.head.appendChild(sp);
 
@@ -1366,8 +1374,7 @@
     if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch (e) {} }
   })();
   
-  
-// ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
+  // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
     var DESC = {
