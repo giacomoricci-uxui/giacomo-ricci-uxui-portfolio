@@ -1170,6 +1170,28 @@
     sync();
   })();
   
+  // ===== PROGETTI: in alto a destra nella barra c'e' il tasto chiaro/scuro (al posto dell'interruttore lingua) =====
+  (function () {
+    var old = document.getElementById('pvl');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var bar = document.querySelector('#pv .ovh');
+    var th = document.getElementById('th');
+    if (!bar || !th || document.getElementById('pvth')) return;
+    var sp = document.createElement('style');
+    sp.textContent =
+      '#pv .ovh{display:flex;align-items:center;justify-content:space-between}' +
+      '#pvth{flex:none}' +
+      '#pvth span{display:inline-block;transition:transform .7s cubic-bezier(.4,0,.2,1)}' +
+      ':root[data-theme="dark"] #pvth span{transform:rotate(180deg)}';
+    document.head.appendChild(sp);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pill'; b.id = 'pvth';
+    b.setAttribute('aria-label', 'Toggle theme');
+    b.innerHTML = '<span>\u25D0</span>';
+    b.addEventListener('click', function () { th.click(); });
+    bar.appendChild(b);
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
