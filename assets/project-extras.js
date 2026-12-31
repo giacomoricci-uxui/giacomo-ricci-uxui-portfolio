@@ -1049,6 +1049,88 @@
     if (b) b.onclick = window.closeP;
   })();
   
+ // ===== SCRITTA ALTA (definitiva): disegnata UNA volta su una sola immagine che scorre, quindi non puo' rallentare =====
+  (function () {
+    ['mq', 'mq2', 'mq3', 'mq4'].forEach(function (id) {
+      var o = document.getElementById(id);
+      if (o && o.parentNode) o.parentNode.removeChild(o);
+    });
+    var nav = document.querySelector('nav .w');
+    if (!nav) return;
+    var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
+    var FONT_PX = 15, H = 30, DOT = 4, DOT_MARGIN = 26;
+
+    var sp = document.createElement('style');
+    sp.textContent =
+      'nav{background:var(--bg)!important;transform:translateZ(0)}' +
+      '#mq4{position:relative;overflow:hidden;contain:paint;width:min(560px,calc(100% - 150px));height:' + H + 'px}' +
+      '#mq4::before,#mq4::after{content:"";position:absolute;top:0;bottom:0;width:14%;z-index:2;pointer-events:none}' +
+      '#mq4::before{left:0;background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent))}' +
+      '#mq4::after{right:0;background:linear-gradient(270deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent))}' +
+      '#mq4 canvas{position:absolute;left:0;top:0;display:block;will-change:transform;animation:mq4-run 40s linear infinite}' +
+      '@keyframes mq4-run{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}' +
+      'html:has(#pv:not([hidden])) #mq4 canvas{animation-play-state:paused}' +
+      '@media(prefers-reduced-motion:reduce){#mq4 canvas{animation:none}}';
+    document.head.appendChild(sp);
+
+    var box = document.createElement('div');
+    box.id = 'mq4';
+    box.setAttribute('aria-hidden', 'true');
+    var cv = document.createElement('canvas');
+    box.appendChild(cv);
+    nav.insertBefore(box, nav.firstChild);
+
+    function colors() {
+      var rs = getComputedStyle(document.documentElement);
+      var g = (rs.getPropertyValue('--grad') || '').match(/#[0-9a-fA-F]{3,8}/g) || [];
+      return { a: g[0] || '#1d5be0', b: g[g.length - 1] || '#3fb4ff', dot: (rs.getPropertyValue('--tx') || '#66717f').trim() || '#66717f' };
+    }
+
+    function draw() {
+      var ctx = cv.getContext('2d');
+      if (!ctx) return;
+      var dpr = Math.min(3, window.devicePixelRatio || 1);
+      var fam = getComputedStyle(document.body).fontFamily || 'sans-serif';
+      var col = colors();
+      ctx.font = '500 ' + FONT_PX + 'px ' + fam;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0.6px';
+      var ws = WORDS.map(function (w) { return ctx.measureText(w).width; });
+      var step = DOT + DOT_MARGIN * 2;
+      var set = ws.reduce(function (s, w) { return s + w + step; }, 0);
+      var k = Math.max(1, Math.ceil(640 / set));
+      var P = k * set, extra = (Math.ceil(P) - P) / (k * WORDS.length);
+      step += extra;
+      P = Math.ceil(k * set + extra * k * WORDS.length - 0.001);
+      var cssW = P * 2;
+      cv.style.width = cssW + 'px'; cv.style.height = H + 'px';
+      cv.width = Math.round(cssW * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(cv.width / cssW, 0, 0, dpr, 0, 0);
+      ctx.font = '500 ' + FONT_PX + 'px ' + fam;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0.6px';
+      ctx.textBaseline = 'middle';
+      var x = 0, i, j;
+      for (j = 0; j < 2 * k; j++) {
+        for (i = 0; i < WORDS.length; i++) {
+          var w = ws[i], gr = ctx.createLinearGradient(x, 6, x + w, H - 6);
+          gr.addColorStop(0, col.a); gr.addColorStop(1, col.b);
+          ctx.globalAlpha = 0.92; ctx.fillStyle = gr;
+          ctx.fillText(WORDS[i], x, H / 2 + 1);
+          ctx.globalAlpha = 0.75; ctx.fillStyle = col.dot;
+          ctx.beginPath(); ctx.arc(x + w + step / 2, H / 2, DOT / 2, 0, Math.PI * 2); ctx.fill();
+          x += w + step;
+        }
+      }
+    }
+
+    draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    window.addEventListener('load', draw);
+    var tm = 0;
+    window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(draw, 200); });
+    if ('MutationObserver' in window) new MutationObserver(function () { setTimeout(draw, 30); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'lang'] });
+    if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(draw, 30); }); } catch (e) {} }
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
