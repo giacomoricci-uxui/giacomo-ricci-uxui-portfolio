@@ -1184,9 +1184,9 @@
     var SPEED    = 0.22;   // velocità del movimento: 1 = normale, 0.5 = metà, 0.25 = un quarto, 0.15 = molto lento
     var PERIOD   = [17000, 30000];   // durata base di un giro del movimento in ms (con SPEED 0.5 diventa il doppio)
     var STAGE_H  = 250;    // altezza dello spazio in cui vagano le chips (più alto = movimento più ampio)
-    var KICK     = 6;      // quanto forte parte una chip quando il mouse si muove su di lei (più alto = parte più veloce)
-    var MAXV     = 260;    // velocità massima di una chip colpita, in pixel al secondo
-    var FRIC     = 520;    // quanto scivola dopo il colpo, in ms (più alto = scivola più a lungo)
+    var KICK     = 4.5;      // quanto forte parte una chip quando il mouse si muove su di lei (più alto = parte più veloce)
+    var MAXV     = 220;    // velocità massima di una chip colpita, in pixel al secondo
+    var FRIC     = 760;    // quanto scivola dopo il colpo, in ms (più alto = scivola più a lungo)
     var CALM     = 650;    // quanto ci mette a tornare al giro lento quando il mouse esce, in ms (più basso = più veloce)
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
