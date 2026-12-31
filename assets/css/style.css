@@ -238,3 +238,10 @@ body:has(#pv:not([hidden])) .lang-sw{left:auto;right:max(16px,env(safe-area-inse
 @media(max-width:640px){
   html body .lang-sw{left:max(12px,env(safe-area-inset-left,0px));right:auto}
 }
+
+/* ===== interruttore lingua: sempre a sinistra, allineato al tasto Back, anche dentro i progetti ===== */
+html body .lang-sw{left:max(24px,env(safe-area-inset-left,0px));right:auto}
+html body:has(#pv:not([hidden])) .lang-sw{left:max(24px,env(safe-area-inset-left,0px));right:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+@media(max-width:640px){
+  html body:has(#pv:not([hidden])) .lang-sw{bottom:calc(var(--dock-h,120px) + max(14px,env(safe-area-inset-bottom,0px)) + 10px)}
+}
