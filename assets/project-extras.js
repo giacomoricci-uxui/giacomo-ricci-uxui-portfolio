@@ -1239,6 +1239,53 @@
     watch();
   })();
   
+  // ===== PROGETTI: dissolvenza leggera in scorrimento su TUTTI i testi e le card (browser nuovi e vecchi) =====
+  (function () {
+    var root = document.documentElement;
+    var native = window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()') && !window.PVX_FORCE_FALLBACK;
+    // tutti i blocchi che incontri scorrendo: titoli, testi, card, immagini, citazioni, riassunto, pulsante finale, legenda
+    var SEL = '#pt,#pm,#pd,#pi,#ps .sc>h2,#ps .sc>.d,#ps .sc>blockquote,#ps .sc>figure,#ps .sc>.chips,#ps .sc>.stats,#ps .stat,#ps .pt,#ps>figure,#ps>p,#pv .pact,#pv .proj-legend';
+
+    var css =
+      '@keyframes pvfade2{from{opacity:1;transform:none}to{opacity:0;transform:scale(.94)}}';
+    if (native) {
+      root.classList.add('pvx-native');
+      css += 'html.pvx-native #pv :is(' + SEL.replace(/#pv /g, '') + '){' +
+        'animation:pvfade2 linear forwards!important;animation-timeline:view()!important;animation-range:exit 15% exit 95%!important}';
+    } else {
+      css += '.pvx{transition:opacity .5s ease,transform .5s ease}.pvx.pvx-out{opacity:.1;transform:scale(.95)}';
+    }
+    css += '@media(prefers-reduced-motion:reduce){#pv *{animation:none!important}.pvx{transition:none}.pvx.pvx-out{opacity:1;transform:none}}';
+    var sp = document.createElement('style');
+    sp.textContent = css;
+    document.head.appendChild(sp);
+
+    if (native) return;
+    // Browser senza dissolvenza nativa (Firefox, iPhone piu' vecchi): stesso effetto, ma a scatto morbido, senza calcoli a ogni frame
+    var pv = document.getElementById('pv'), ps = document.getElementById('ps');
+    if (!pv || !ps || !('IntersectionObserver' in window)) return;
+    var io = null, pending = 0;
+    function watch() {
+      if (io) io.disconnect();
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var above = !e.isIntersecting && e.rootBounds && e.boundingClientRect.bottom <= e.rootBounds.top + 1;
+          e.target.classList.toggle('pvx-out', above);
+        });
+      }, { root: pv, rootMargin: '-22% 0px 0px 0px', threshold: [0, 0.01] });
+      Array.prototype.forEach.call(document.querySelectorAll(SEL), function (el) {
+        if (el.closest && el.closest('.ur')) return;
+        el.classList.add('pvx');
+        io.observe(el);
+      });
+    }
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = requestAnimationFrame(function () { pending = 0; watch(); });
+    }).observe(ps, { childList: true, subtree: true });
+    watch();
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
