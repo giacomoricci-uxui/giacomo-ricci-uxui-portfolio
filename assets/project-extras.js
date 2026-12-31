@@ -1058,7 +1058,7 @@
     var nav = document.querySelector('nav .w');
     if (!nav) return;
     var WORDS = ['Interaction Design', 'Product Thinking', 'UX Research'];
-    var FONT_PX = 8, H = 30, DOT = 3, DOT_MARGIN = 14;
+    var FONT_PX = 11, H = 30, DOT = 3, DOT_MARGIN = 18;
 
     var sp = document.createElement('style');
     sp.textContent =
