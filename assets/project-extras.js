@@ -1131,6 +1131,16 @@
     if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { setTimeout(draw, 30); }); } catch (e) {} }
   })();
   
+  // ===== SCORRIMENTO LEGGERO: card con ombra piu' compatta e fondo pieno (sono la parte piu' pesante da muovere) =====
+  (function () {
+    var sp = document.createElement('style');
+    sp.textContent =
+      '.card,.stat,.pt{box-shadow:0 4px 12px rgba(29,91,224,.14),inset 0 1px 0 rgba(255,255,255,.45)!important;' +
+        'background-color:color-mix(in srgb,var(--card) 78%,var(--bg))!important}' +
+      '#grid .card:hover,#grid .card:focus-visible{box-shadow:0 6px 16px rgba(29,91,224,.18),inset 0 1px 0 rgba(255,255,255,.45)!important}';
+    document.head.appendChild(sp);
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
