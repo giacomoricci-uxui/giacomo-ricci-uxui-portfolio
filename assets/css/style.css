@@ -204,3 +204,32 @@ html .w,html .ovh,html .pv{padding-left:max(24px,env(safe-area-inset-left,0px));
   html[lang="it"] a.qr .qrt::after{content:"Apri il prototipo"}
 }
 
+/* ===== ADATTABILITA' A OGNI SCHERMO (design responsive): regole di sicurezza, tenerle sempre in fondo ===== */
+img,video{max-width:100%}
+h1,h2,h3,h4,p,li,blockquote{overflow-wrap:break-word}
+button,a,[role="button"]{touch-action:manipulation}
+
+/* scritta in alto: prende la larghezza disponibile accanto al tasto tema */
+@media(max-width:640px){
+  html #mq4{flex:1 1 auto;width:auto;min-width:0;max-width:calc(100% - 52px)}
+}
+
+/* interruttore lingua dentro i progetti: sempre in alto a destra, mai sopra i contenuti */
+body:has(#pv:not([hidden])) .lang-sw{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 16px);bottom:auto}
+
+/* telefono: i suggerimenti della chat compaiono solo quando serve, cosi' la barra in basso non copre il testo */
+@media(max-width:640px){
+  html .dock:not(:focus-within) #chips{display:none}
+}
+
+/* schermi bassi (telefono in orizzontale): meno elementi fissi */
+@media(max-height:520px) and (orientation:landscape){
+  html nav{position:static}
+  html .dock:not(:focus-within) #chips{display:none}
+  html .hero{padding:28px 0}
+}
+
+/* dita: bersagli di tocco comodi */
+@media(pointer:coarse){
+  .lang-sw button{padding-top:12px;padding-bottom:12px}
+}
