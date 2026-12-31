@@ -233,3 +233,8 @@ body:has(#pv:not([hidden])) .lang-sw{left:auto;right:max(16px,env(safe-area-inse
 @media(pointer:coarse){
   .lang-sw button{padding-top:12px;padding-bottom:12px}
 }
+
+/* telefono: interruttore lingua a sinistra, sopra la barra della chat */
+@media(max-width:640px){
+  html body .lang-sw{left:max(12px,env(safe-area-inset-left,0px));right:auto}
+}
