@@ -1286,7 +1286,88 @@
     watch();
   })();
   
-  // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
+  // ===== SWITCH CHIARO/SCURO stile Apple: identico nella home e nei progetti, con passaggio fluido =====
+  (function () {
+    var root = document.documentElement;
+    var th = document.getElementById('th');
+    if (!th || document.getElementById('tsw-css')) return;
+
+    var sp = document.createElement('style');
+    sp.id = 'tsw-css';
+    sp.textContent =
+      '.tsw{position:relative;display:inline-block;flex:none;box-sizing:border-box;width:58px;height:32px;padding:0;margin:0;border-radius:999px;cursor:pointer;' +
+        'font:inherit;color:inherit;overflow:visible;-webkit-tap-highlight-color:transparent;' +
+        'background:linear-gradient(135deg,color-mix(in srgb,var(--az) 42%,var(--card)),color-mix(in srgb,var(--bl) 22%,var(--card)));' +
+        'border:1px solid color-mix(in srgb,var(--az) 60%,transparent);box-shadow:0 4px 14px rgba(29,91,224,.16),inset 0 1px 0 rgba(255,255,255,.5);' +
+        '-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .5s cubic-bezier(.4,0,.2,1),border-color .5s,box-shadow .5s}' +
+      '.tsw::after{content:"";position:absolute;inset:-7px -4px}' +
+      '@media(min-width:641px){html body #th.tsw{right:max(24px,env(safe-area-inset-right,0px))}}' +
+      '.tsw .tsw-k{display:block;position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(6,20,51,.28),0 0 0 .5px rgba(6,20,51,.08);' +
+        'transform:translateX(0);transition:transform .55s cubic-bezier(.34,1.45,.64,1),background-color .4s}' +
+      '.tsw svg{position:absolute;inset:5px;width:16px;height:16px;transition:opacity .35s ease,transform .6s cubic-bezier(.4,0,.2,1)}' +
+      '.tsw .tsw-sun{opacity:1;transform:rotate(0) scale(1);color:var(--bl)}' +
+      '.tsw .tsw-moon{opacity:0;transform:rotate(-70deg) scale(.5);color:#061433}' +
+      '.tsw.is-dark{background:linear-gradient(135deg,#2160e6,#0d2354);border-color:rgba(143,211,255,.55);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22)}' +
+      '.tsw.is-dark .tsw-k{transform:translateX(26px)}' +
+      '.tsw.is-dark .tsw-sun{opacity:0;transform:rotate(70deg) scale(.5)}' +
+      '.tsw.is-dark .tsw-moon{opacity:1;transform:rotate(0) scale(1)}' +
+      '.tsw:active .tsw-k{width:30px}.tsw.is-dark:active .tsw-k{width:30px;transform:translateX(22px)}' +
+      '.tsw:focus-visible{outline:2px solid var(--az);outline-offset:3px}' +
+      '.tsw.tsw-init,.tsw.tsw-init *{transition:none!important}' +
+      'html.tsw-vt::view-transition-old(root),html.tsw-vt::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}' +
+      '@media(prefers-reduced-motion:reduce){.tsw,.tsw *{transition:none!important}}';
+    document.head.appendChild(sp);
+
+    var ICONS =
+      '<i class="tsw-k">' +
+      '<svg class="tsw-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>' +
+      '<svg class="tsw-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9A9.7 9.7 0 1 0 21.4 15.5a.7.7 0 0 0-.9-.9Z"/></svg>' +
+      '</i>';
+
+    function makeSwitch(b) {
+      b.classList.remove('pill');
+      b.classList.add('tsw', 'tsw-init');
+      b.setAttribute('role', 'switch');
+      b.setAttribute('aria-label', 'Toggle theme');
+      b.innerHTML = ICONS;
+      return b;
+    }
+
+    var bar = document.querySelector('#pv .ovh');
+    var pb = document.getElementById('pvth');
+    if (bar && !pb) { pb = document.createElement('button'); pb.type = 'button'; pb.id = 'pvth'; bar.appendChild(pb); }
+    var all = [makeSwitch(th)];
+    if (pb) all.push(makeSwitch(pb));
+
+    function isDark() {
+      var t = root.getAttribute('data-theme');
+      return t === 'dark' || (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    function sync() {
+      var d = isDark();
+      all.forEach(function (b) { b.classList.toggle('is-dark', d); b.setAttribute('aria-checked', String(d)); });
+    }
+    function flip() {
+      var next = isDark() ? 'light' : 'dark';
+      var apply = function () { root.setAttribute('data-theme', next); sync(); };
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !calm) {
+        root.classList.add('tsw-vt');
+        var vt = document.startViewTransition(apply);
+        var done = function () { root.classList.remove('tsw-vt'); };
+        vt.finished.then(done, done);
+      } else apply();
+    }
+    all.forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopImmediatePropagation(); e.preventDefault(); flip(); }, true);
+    });
+    sync();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { all.forEach(function (b) { b.classList.remove('tsw-init'); }); }); });
+    if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch (e) {} }
+  })();
+  
+  
+// ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
     var DESC = {
