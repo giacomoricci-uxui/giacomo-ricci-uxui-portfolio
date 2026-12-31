@@ -1374,6 +1374,34 @@
     if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch (e) {} }
   })();
   
+  // ===== BARRA LATERALE DEI PROGETTI: identica a quella della home (una sola barra, tutta a destra, stesso aspetto) =====
+  (function () {
+    var root = document.documentElement;
+    if (document.getElementById('pvbar-css')) return;
+    var sp = document.createElement('style');
+    sp.id = 'pvbar-css';
+    sp.textContent =
+      /* con il progetto aperto la pagina dietro non lascia nessuna striscia: la barra del progetto e' l'unica e sta a filo del bordo */
+      'html:root:has(#pv:not([hidden])){overflow:hidden!important;scrollbar-gutter:auto!important;padding-right:var(--sbw,0px)}' +
+      'html body #pv{left:0!important;right:0!important;width:auto!important;scrollbar-width:auto}' +
+      /* colori della barra in accordo con il tema, come nella home */
+      'html{color-scheme:light dark}html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}';
+    document.head.appendChild(sp);
+
+    /* larghezza della barra della home (0 su telefono e Mac): misurata quando il progetto e' chiuso, serve a non far spostare la home dietro */
+    function measure() {
+      var v = document.getElementById('pv');
+      if (v && !v.hidden) return;
+      var w = window.innerWidth - root.clientWidth;
+      if (w < 0 || w > 40) w = 0;
+      root.style.setProperty('--sbw', w + 'px');
+    }
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+    window.addEventListener('load', function () { measure(); setTimeout(measure, 600); });
+    measure();
+  })();
+  
   // ===== CARD HOME: sottotitolo azzurro + 4 chips (una per voce) in movimento lento, con zoom in / zoom out a turno =====
   (function () {
     // descrizione grigia sotto il sottotitolo: [inglese, italiano]
