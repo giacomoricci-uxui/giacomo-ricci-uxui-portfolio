@@ -276,3 +276,18 @@ html body .tsw.is-dark:active .tsw-k{width:24px;transform:translateX(16px)}
 /* 5) Tasto Back / Indietro nei progetti piu' piccolo (area di tocco comunque comoda) */
 html body #pv #pc{min-height:0!important;height:32px;padding:0 14px!important;font-size:13px!important;line-height:1;display:inline-flex;align-items:center;gap:5px;position:relative}
 html body #pv #pc::after{content:"";position:absolute;inset:-7px -5px}
+
+/* ===== CORREZIONI MISURE: hero uguale ai bottoni LinkedIn/Behance/Resume, Design Stack un po' piu' grande, "Let's get in touch" dimezzato ===== */
+
+/* About / Projects / Resume: stesse dimensioni di LinkedIn, Behance, Resume (16px, 12px 24px) */
+html body #intro-chips{gap:12px}
+html body #intro-chips span{font-size:16px;padding:12px 24px;line-height:inherit;min-height:0}
+
+/* Design Stack: un pochino piu' grandi di prima, sempre piu' piccoli dei bottoni principali */
+html body .w>.chips:not(#intro-chips) span{font-size:14px;padding:6px 14px;line-height:1.55}
+@media(max-width:640px){html body .w>.chips:not(#intro-chips) span{font-size:13.5px;padding:6px 12px}}
+
+/* "Let's get in touch": meta' della dimensione di prima (su telefono resta leggibile) */
+html body #contact .btn.big{font-size:14px;padding:8px 18px;margin-top:8px;position:relative}
+html body #contact .btn.big::after{content:"";position:absolute;inset:-7px -5px}
+@media(max-width:640px){html body #contact .btn.big{font-size:13px;padding:9px 20px}}
