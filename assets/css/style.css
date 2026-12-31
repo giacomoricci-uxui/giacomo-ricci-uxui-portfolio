@@ -291,3 +291,17 @@ html body .w>.chips:not(#intro-chips) span{font-size:14px;padding:6px 14px;line-
 html body #contact .btn.big{font-size:14px;padding:8px 18px;margin-top:8px;position:relative}
 html body #contact .btn.big::after{content:"";position:absolute;inset:-7px -5px}
 @media(max-width:640px){html body #contact .btn.big{font-size:13px;padding:9px 20px}}
+
+/* ===== CORREZIONI MISURE 2: About/Projects/Resume e LinkedIn/Behance/Resume piu' piccoli (-2); "Let's get in touch" piu' grande di tutti ===== */
+
+/* i sei bottoni: stesso identico formato (14px, 10px 20px) */
+html body #intro-chips span,html body #contact .links .btn{font-size:14px;padding:10px 20px;line-height:inherit}
+html body #intro-chips{gap:10px}
+html body #contact .links{gap:10px}
+
+/* "Let's get in touch": il bottone principale, piu' grande dei sei sopra */
+html body #contact .btn.big{font-size:18px;padding:12px 30px}
+@media(max-width:640px){html body #contact .btn.big{font-size:16.5px;padding:11px 26px}}
+
+/* schermi molto stretti (320px): un filo meno di spazio ai lati, cosi' i tre bottoni restano su una riga */
+@media(max-width:340px){html body #intro-chips span,html body #contact .links .btn{padding:10px 17px}html body #intro-chips,html body #contact .links{gap:8px}}
