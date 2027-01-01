@@ -308,3 +308,9 @@ html body #contact .btn.big{font-size:18px;padding:12px 30px}
 
 /* Nasconde il bottone EN/ITA su telefono */
 @media(max-width:640px){html body .lang-sw{display:none!important}}
+
+/* Bottoni LinkedIn, Behance, Resume piu piccoli */
+html body #contact .links .btn{font-size:12.5px;padding:7px 15px}
+html body #contact .links{gap:8px}
+@media(max-width:340px){html body #contact .links .btn{padding:7px 12px}html body #contact .links{gap:6px}}
+
