@@ -305,3 +305,6 @@ html body #contact .btn.big{font-size:18px;padding:12px 30px}
 
 /* schermi molto stretti (320px): un filo meno di spazio ai lati, cosi' i tre bottoni restano su una riga */
 @media(max-width:340px){html body #intro-chips span,html body #contact .links .btn{padding:10px 17px}html body #intro-chips,html body #contact .links{gap:8px}}
+
+/* Nasconde il bottone EN/ITA su telefono */
+@media(max-width:640px){html body .lang-sw{display:none!important}}
